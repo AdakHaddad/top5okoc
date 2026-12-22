@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOC top 5</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem}
+select,input{font:inherit;padding:.3rem;margin:0 .5rem .5rem 0}
+li{margin:.6rem 0}
+.bar{height:.5rem;background:#2f6fed}
+small a{margin-right:.6rem}
+</style>
+<h1>OKOC top 5 picks</h1>
+<input id="q" placeholder="Search item or topic"><select id="who"></select>
+<p id="status">Loading picks…</p>
+<ol id="out"></ol>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+let rows = [];
+function render() {
+  const q = $("q").value.toLowerCase(), who = $("who").value, groups = new Map();
+  for (const r of rows) {
+    if (who && r.speaker !== who) continue;
+    if (!(r.name + " " + r.topic).toLowerCase().includes(q)) continue;
+    groups.set(r.name, [...(groups.get(r.name) || []), r]);
+  }
+  const top = [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, 50);
+  $("status").textContent = top.length ? "" : "No picks found. Load data or clear the filters.";
+  $("out").replaceChildren(...top.map(([name, picks]) => {
+    const li = el("li", { textContent: `${name} (${picks.length})` });
+    const bar = el("div", { className: "bar" });
+    bar.style.width = picks.length / top[0][1].length * 100 + "%";
+    const links = el("small", {});
+    links.append(...picks.map(p => el("a", {
+      textContent: p.topic + (p.rank ? " #" + p.rank : ""),
+      href: `https://youtu.be/${encodeURIComponent(p.video)}?t=${p.t || 0}` })));
+    li.append(bar, links);
+    return li;
+  }));
+}
+fetch("/api/stats").then(r => { if (!r.ok) throw 0; return r.json(); }).then(data => {
+  rows = data;
+  const names = [...new Set(rows.map(r => r.speaker).filter(Boolean))].sort();
+  $("who").append(new Option("All speakers", ""), ...names.map(n => new Option(n)));
+  render();
+}).catch(() => $("status").textContent = "Couldn’t load picks. Check the function log in Netlify.");
+$("q").oninput = $("who").onchange = render;
+</script>
+</html>

@@ -1,0 +1,36 @@
+name: okoc
+on:
+  schedule: [{ cron: "0 2 * * 1" }]   # Monday 09:00 WIB
+  workflow_dispatch:
+    inputs:
+      list_only: { description: "Only list matching titles", type: boolean, default: true }
+  push: { branches: [main], paths: ["review/**", "aliases.json"] }
+jobs:
+  extract:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/extract.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          TITLE_FILTER: ${{ vars.TITLE_FILTER }}
+          LIST_ONLY: ${{ inputs.list_only }}
+          SCAN_THUMBNAILS: ${{ vars.SCAN_THUMBNAILS }}
+          MAX_THUMB_SCANS: ${{ vars.MAX_THUMB_SCANS }}
+      - run: |
+          git config user.name okoc-bot
+          git config user.email actions@users.noreply.github.com
+          git add review
+          git diff --cached --quiet || (git commit -m "new episodes to review" && git push)
+  load:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r scripts/requirements.txt && python scripts/load.py
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

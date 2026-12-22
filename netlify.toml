@@ -1,0 +1,4 @@
+[build]
+  publish = "public"
+  # data-only commits don't spend deploy credits
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- public netlify netlify.toml package.json"

@@ -1,0 +1,130 @@
+"""YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos."""
+import base64, json, os, pathlib, re, time, urllib.parse, urllib.request
+
+YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
+CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
+FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or "okoc", re.I)
+LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
+SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
+MAX_THUMB_SCANS = int(os.environ.get("MAX_THUMB_SCANS") or "60")
+OUT = pathlib.Path("review"); OUT.mkdir(exist_ok=True)
+SCANNED_PATH = OUT / ".scanned_thumbnails.json"
+FAILED_PATH = OUT / ".failed_videos.json"
+
+PROMPT = """Extract every "top 5" list from this podcast video. timestamp_s is seconds from the start.
+Return JSON: {"lists":[{"topic":str,"speaker":str|null,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}
+Use only what is said. Use null when unsure of speaker or rank. No list: {"lists":[]}."""
+
+THUMBNAIL_URLS = [
+    "https://i.ytimg.com/vi/{vid}/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+]
+THUMBNAIL_PROMPT = (
+    "Does this YouTube thumbnail display the episode tag \"(OKOC)\" — in parentheses, "
+    "brackets, or as a stylized OKOC badge/logo? Answer exactly one word: YES or NO."
+)
+
+thumb_scans_this_run = 0
+
+def load_json(path, default):
+    try:
+        return json.loads(path.read_text())
+    except Exception:
+        return default
+
+def save_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+
+def get_json(url, body=None, headers={}):
+    req = urllib.request.Request(url, body and json.dumps(body).encode(), headers)
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.load(r)
+
+def api(path, **q):
+    return get_json(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode({**q, "key": YT}))
+
+def thumbnail_mentions_okoc(vid):
+    global thumb_scans_this_run
+    if not SCAN_THUMBNAILS:
+        return False
+    scanned = load_json(SCANNED_PATH, {})
+    if vid in scanned:
+        return scanned[vid]
+    if thumb_scans_this_run >= MAX_THUMB_SCANS:
+        return False
+    result = False
+    for url in (t.format(vid=vid) for t in THUMBNAIL_URLS):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status != 200:
+                    continue
+                data = r.read()
+            if len(data) < 1000:
+                continue
+            b64 = base64.b64encode(data).decode()
+            d = get_json(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+                {"contents": [{"parts": [
+                    {"inline_data": {"mimeType": "image/jpeg", "data": b64}},
+                    {"text": THUMBNAIL_PROMPT},
+                ]}], "generationConfig": {"temperature": 0}},
+                {"Content-Type": "application/json", "x-goog-api-key": KEY},
+            )
+            text = d["candidates"][0]["content"]["parts"][0]["text"].strip().upper()
+            result = text.startswith("YES")
+            thumb_scans_this_run += 1
+            break  # first valid thumbnail evaluated; stop here
+        except Exception:
+            pass
+        time.sleep(1.5)  # rate-limit between scan attempts
+    scanned[vid] = result
+    save_json(SCANNED_PATH, scanned)
+    return result
+
+def videos():
+    for handle in CHANNELS:
+        ch = api("channels", part="contentDetails", forHandle=handle)
+        playlist, page = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"], ""
+        while True:
+            d = api("playlistItems", part="snippet,contentDetails", playlistId=playlist,
+                    maxResults=50, pageToken=page)
+            for i in d["items"]:
+                title = i["snippet"]["title"]
+                vid = i["contentDetails"]["videoId"]
+                if FILTER.search(title) or thumbnail_mentions_okoc(vid):
+                    yield dict(id=vid, title=title,
+                               published_at=i["contentDetails"].get("videoPublishedAt"))
+            page = d.get("nextPageToken")
+            if not page: break
+
+failed = set(load_json(FAILED_PATH, []))
+
+def save_failed():
+    save_json(FAILED_PATH, sorted(failed))
+
+done = 0
+for v in videos():
+    if v["id"] in failed:
+        continue
+    path = OUT / f"{v['id']}.json"
+    if LIST_ONLY:
+        print(v["published_at"], v["title"]); continue
+    if path.exists(): continue
+    if done == 5: break  # backlog drains over several runs
+    done += 1
+    try:
+        d = get_json(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            {"contents": [{"parts": [{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}},
+                                     {"text": PROMPT}]}],
+             "generationConfig": {"responseMimeType": "application/json",
+                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}},
+            {"Content-Type": "application/json", "x-goog-api-key": KEY})
+        out = json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+        path.write_text(json.dumps({**v, **out, "approved": False}, ensure_ascii=False, indent=2))
+        print("ok", v["title"])
+    except Exception as e:
+        failed.add(v["id"])
+        save_failed()
+        print("skip", v["id"], type(e).__name__, e)
+    time.sleep(60)
