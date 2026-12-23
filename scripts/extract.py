@@ -231,6 +231,19 @@ def gemini_extract_youtube(vid):
     )
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
+def gemini_extract_youtube_with_retry(vid):
+    """Retry temporary Gemini capacity and rate-limit errors before falling back."""
+    retryable = ("HTTP 429:", "HTTP 500:", "HTTP 502:", "HTTP 503:", "HTTP 504:")
+    for attempt in range(4):
+        try:
+            return gemini_extract_youtube(vid)
+        except RuntimeError as e:
+            if attempt == 3 or not any(code in str(e) for code in retryable):
+                raise
+            delay = 15 * (2 ** attempt)
+            print(f"gemini-video {vid}: temporary API error; retrying in {delay}s")
+            time.sleep(delay)
+
 def gemini_extract_transcript(text):
     d = get_json(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
@@ -258,7 +271,7 @@ for v in videos():
         out = None
         # 1) Primary: pass YouTube URL directly to Gemini (no datacenter IP block)
         try:
-            out = gemini_extract_youtube(v["id"])
+            out = gemini_extract_youtube_with_retry(v["id"])
         except Exception as ve:
             print(f"gemini-video {v['id']} failed: {type(ve).__name__} {ve}")
         # 2) Fallback: fetch transcript (timedtext / yt-dlp) and send text to Gemini
