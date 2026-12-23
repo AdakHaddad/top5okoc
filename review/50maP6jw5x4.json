@@ -1,0 +1,70 @@
+{
+  "id": "50maP6jw5x4",
+  "title": "Gibran TURUN, tapi top 5 makanan di gofood KAMI GAK AKAN TURUN ENAKNYA",
+  "published_at": "2026-11-17T14:27:47Z",
+  "lists": [
+    {
+      "topic": "makanan yang pesen di online",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "sayur",
+          "timestamp_s": 3230
+        },
+        {
+          "rank": 4,
+          "name": "makanan",
+          "timestamp_s": 3412
+        },
+        {
+          "rank": 3,
+          "name": "makanan",
+          "timestamp_s": 3692
+        },
+        {
+          "rank": 2,
+          "name": "makanan",
+          "timestamp_s": 4207
+        },
+        {
+          "rank": 1,
+          "name": "makanan",
+          "timestamp_s": 4637
+        }
+      ]
+    },
+    {
+      "topic": "makanan",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "makanan",
+          "timestamp_s": 5140
+        },
+        {
+          "rank": 4,
+          "name": "makanan",
+          "timestamp_s": 5534
+        },
+        {
+          "rank": 3,
+          "name": "makanan",
+          "timestamp_s": 6533
+        },
+        {
+          "rank": 2,
+          "name": "makanan",
+          "timestamp_s": 6630
+        },
+        {
+          "rank": 1,
+          "name": "makanan",
+          "timestamp_s": 6638
+        }
+      ]
+    }
+  ],
+  "approved": false
+}

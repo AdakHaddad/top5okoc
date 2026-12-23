@@ -1,0 +1,91 @@
+{
+  "id": "Aw5Pamve4GA",
+  "title": "Kemal DISERANG fans Oza! Dan top 5 CHIKI TERBAIK versi kami!",
+  "published_at": "2026-10-29T10:25:34Z",
+  "lists": [
+    {
+      "topic": "podcast kesukaan",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Deddy Corbuzier",
+          "timestamp_s": 615
+        },
+        {
+          "rank": 2,
+          "name": "Podcast Seminggu",
+          "timestamp_s": 616
+        },
+        {
+          "rank": 3,
+          "name": "Titik Kumpul",
+          "timestamp_s": 617
+        }
+      ]
+    },
+    {
+      "topic": "camilan kesukaan",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 5,
+          "name": "Cheetos Keju",
+          "timestamp_s": 3111
+        },
+        {
+          "rank": 4,
+          "name": "GuriBee",
+          "timestamp_s": 3436
+        },
+        {
+          "rank": 3,
+          "name": "Piatos",
+          "timestamp_s": 3931
+        },
+        {
+          "rank": 2,
+          "name": "Pringles",
+          "timestamp_s": 4034
+        },
+        {
+          "rank": 1,
+          "name": "Maxicorn",
+          "timestamp_s": 4943
+        }
+      ]
+    },
+    {
+      "topic": "camilan kesukaan",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 5,
+          "name": "GuriBee",
+          "timestamp_s": 6231
+        },
+        {
+          "rank": 4,
+          "name": "Lays",
+          "timestamp_s": 6331
+        },
+        {
+          "rank": 3,
+          "name": "Pringles",
+          "timestamp_s": 7116
+        },
+        {
+          "rank": 2,
+          "name": "Happy Tos",
+          "timestamp_s": 8165
+        },
+        {
+          "rank": 1,
+          "name": "Chitato",
+          "timestamp_s": 8418
+        }
+      ]
+    }
+  ],
+  "approved": false
+}

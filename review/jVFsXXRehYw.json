@@ -1,0 +1,39 @@
+{
+  "id": "jVFsXXRehYw",
+  "title": "Gokil Devina LUCU BANGET",
+  "published_at": "2026-10-21T12:08:06Z",
+  "lists": [
+    {
+      "topic": "kuliner Malang",
+      "speaker": "Devina Aureel",
+      "items": [
+        {
+          "rank": 5,
+          "name": "Bakso Gundih",
+          "timestamp_s": 899
+        },
+        {
+          "rank": 4,
+          "name": "Cilok dan telur gulung",
+          "timestamp_s": 943
+        },
+        {
+          "rank": 3,
+          "name": "Ayam tenas",
+          "timestamp_s": 1221
+        },
+        {
+          "rank": 2,
+          "name": "Bakso senggol",
+          "timestamp_s": 1418
+        },
+        {
+          "rank": 1,
+          "name": "Pecel berkah",
+          "timestamp_s": 1906
+        }
+      ]
+    }
+  ],
+  "approved": false
+}
