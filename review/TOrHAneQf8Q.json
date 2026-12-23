@@ -1,0 +1,71 @@
+{
+  "id": "TOrHAneQf8Q",
+  "title": "Kenapa yang diTabok Justin Bieber Kemal Palevi Bukan P Diddy? #podcastokoc",
+  "published_at": "2026-03-19T16:12:55Z",
+  "lists": [
+    {
+      "topic": "negara yang tidak ingin dikunjungi",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Israel",
+          "timestamp_s": 1438
+        },
+        {
+          "rank": 2,
+          "name": "Meksiko",
+          "timestamp_s": 1445
+        },
+        {
+          "rank": 3,
+          "name": "India",
+          "timestamp_s": 1445
+        }
+      ]
+    },
+    {
+      "topic": "kota impian untuk road trip",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Grand Canyon",
+          "timestamp_s": 798
+        }
+      ]
+    },
+    {
+      "topic": "olahraga yang disukai untuk ditonton",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Catur",
+          "timestamp_s": 2293
+        },
+        {
+          "rank": 2,
+          "name": "Dota",
+          "timestamp_s": 2306
+        },
+        {
+          "rank": 3,
+          "name": "F1",
+          "timestamp_s": 2442
+        },
+        {
+          "rank": 4,
+          "name": "UFC",
+          "timestamp_s": 2448
+        },
+        {
+          "rank": 5,
+          "name": "Olimpiade",
+          "timestamp_s": 2459
+        }
+      ]
+    }
+  ],
+  "approved": false
+}
