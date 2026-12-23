@@ -3,15 +3,16 @@ on:
   schedule: [{ cron: "0 2 * * 1" }]   # Monday 09:00 WIB
   workflow_dispatch:
     inputs:
-      list_only: { description: "Only list matching titles", type: boolean, default: true }
-  push: { branches: [main], paths: ["review/**", "aliases.json"] }
+      list_only: { description: "Only list matching titles", type: boolean, default: false }
+  push: { branches: [main], paths: ["review/**", "aliases.json", "scripts/**"] }
 jobs:
   extract:
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' || github.actor != 'okoc-bot'
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+      - run: pip install yt-dlp
       - run: python scripts/extract.py
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
