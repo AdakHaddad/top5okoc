@@ -1,0 +1,250 @@
+{
+  "id": "6Y8TLHYSQSg",
+  "title": "OKC kenapa? 😢😢😢",
+  "published_at": "2026-11-26T22:42:19Z",
+  "lists": [
+    {
+      "topic": "teams with the top records in the NBA",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Philadelphia 76ers",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 2,
+          "name": "San Antonio Spurs",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 3,
+          "name": "Los Angeles Lakers",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 4,
+          "name": "Minnesota Timberwolves",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 5,
+          "name": "Houston Rockets",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 6,
+          "name": "Memphis Grizzlies",
+          "timestamp_s": 464
+        },
+        {
+          "rank": 7,
+          "name": "Denver Nuggets",
+          "timestamp_s": 464
+        }
+      ]
+    },
+    {
+      "topic": "minute bermain",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Nikola Jokić and Jamal Murray",
+          "timestamp_s": 655
+        },
+        {
+          "rank": 3,
+          "name": "De'Aaron Fox",
+          "timestamp_s": 673
+        },
+        {
+          "rank": null,
+          "name": "Franz Wagner",
+          "timestamp_s": 678
+        },
+        {
+          "rank": null,
+          "name": "Luka Dončić",
+          "timestamp_s": 688
+        },
+        {
+          "rank": 6,
+          "name": "Devin Mitchell",
+          "timestamp_s": 694
+        },
+        {
+          "rank": null,
+          "name": "Cade Cunningham",
+          "timestamp_s": 695
+        },
+        {
+          "rank": 10,
+          "name": "Desmond Bane and Trae Young",
+          "timestamp_s": 697
+        }
+      ]
+    },
+    {
+      "topic": "teams with the top records in the NBA",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Philadelphia 76ers",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 2,
+          "name": "San Antonio Spurs",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 3,
+          "name": "Los Angeles Lakers",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 4,
+          "name": "Minnesota Timberwolves",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 5,
+          "name": "Houston Rockets",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 6,
+          "name": "Memphis Grizzlies",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 7,
+          "name": "Denver Nuggets",
+          "timestamp_s": 734
+        }
+      ]
+    },
+    {
+      "topic": "highest PPG since NBA merger (1976)",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "timestamp_s": 3905
+        },
+        {
+          "rank": 2,
+          "name": "Michael Jordan",
+          "timestamp_s": 3905
+        },
+        {
+          "rank": 3,
+          "name": "James Harden",
+          "timestamp_s": 3905
+        },
+        {
+          "rank": 4,
+          "name": "Kobe Bryant",
+          "timestamp_s": 3905
+        },
+        {
+          "rank": 5,
+          "name": "James Harden",
+          "timestamp_s": 3905
+        }
+      ]
+    },
+    {
+      "topic": "highest PPG since NBA merger (1976)",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Luka Dončić",
+          "timestamp_s": 4042
+        },
+        {
+          "rank": 2,
+          "name": "Michael Jordan",
+          "timestamp_s": 4042
+        }
+      ]
+    },
+    {
+      "topic": "most career 50-point games",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Wilt Chamberlain",
+          "timestamp_s": 4220
+        },
+        {
+          "rank": 2,
+          "name": "Michael Jordan",
+          "timestamp_s": 4220
+        },
+        {
+          "rank": 3,
+          "name": "James Harden",
+          "timestamp_s": 4220
+        },
+        {
+          "rank": 4,
+          "name": "Kobe Bryant",
+          "timestamp_s": 4220
+        }
+      ]
+    },
+    {
+      "topic": "the NBA's 2500-3 point club",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Stephen Curry",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 2,
+          "name": "James Harden",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 3,
+          "name": "Ray Allen",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 4,
+          "name": "Klay Thompson",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 5,
+          "name": "Damian Lillard",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 6,
+          "name": "LeBron James",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 7,
+          "name": "Reggie Miller",
+          "timestamp_s": 4404
+        },
+        {
+          "rank": 8,
+          "name": "Paul George",
+          "timestamp_s": 4404
+        }
+      ]
+    }
+  ],
+  "approved": false
+}

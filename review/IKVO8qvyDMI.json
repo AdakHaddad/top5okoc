@@ -1,0 +1,132 @@
+{
+  "id": "IKVO8qvyDMI",
+  "title": "Kami REBUTAN KAOS BAND pas take!",
+  "published_at": "2026-11-27T10:01:09Z",
+  "lists": [
+    {
+      "topic": "album art",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Abbey Road",
+          "timestamp_s": 3930
+        },
+        {
+          "rank": 4,
+          "name": "Nevermind",
+          "timestamp_s": 3999
+        },
+        {
+          "rank": 3,
+          "name": "AM",
+          "timestamp_s": 4239
+        },
+        {
+          "rank": 2,
+          "name": "Demon Days",
+          "timestamp_s": 4717
+        },
+        {
+          "rank": 1,
+          "name": "Holiday in Cambodia",
+          "timestamp_s": 4817
+        }
+      ]
+    },
+    {
+      "topic": "album art",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Galaksi Palapa",
+          "timestamp_s": 4107
+        },
+        {
+          "rank": 4,
+          "name": "The Downward Spiral",
+          "timestamp_s": 4133
+        },
+        {
+          "rank": 3,
+          "name": "Dramaturgi Underground",
+          "timestamp_s": 4332
+        },
+        {
+          "rank": 2,
+          "name": "Energy",
+          "timestamp_s": 4428
+        },
+        {
+          "rank": 1,
+          "name": "BagiMu Indonesia",
+          "timestamp_s": 5124
+        }
+      ]
+    },
+    {
+      "topic": "album art",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Galaksi Palapa",
+          "timestamp_s": 9107
+        },
+        {
+          "rank": 4,
+          "name": "Kancut",
+          "timestamp_s": 9133
+        },
+        {
+          "rank": 3,
+          "name": "Demon Days",
+          "timestamp_s": 9222
+        },
+        {
+          "rank": 2,
+          "name": "American Idiot",
+          "timestamp_s": 9929
+        },
+        {
+          "rank": 1,
+          "name": "Black Album",
+          "timestamp_s": 9946
+        }
+      ]
+    },
+    {
+      "topic": "album art",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Galaksi Palapa",
+          "timestamp_s": 41107
+        },
+        {
+          "rank": 4,
+          "name": "Future Nostalgia",
+          "timestamp_s": 46152
+        },
+        {
+          "rank": 3,
+          "name": "Demon Days",
+          "timestamp_s": 47178
+        },
+        {
+          "rank": 2,
+          "name": "All Killer No Filter",
+          "timestamp_s": 47936
+        },
+        {
+          "rank": 1,
+          "name": "Holiday in Cambodia",
+          "timestamp_s": 48177
+        }
+      ]
+    }
+  ],
+  "approved": false
+}
