@@ -26,9 +26,8 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as db:
                            (lid, i["rank"], i["name"], aliases.get(key, key), i["timestamp_s"]))
         print("loaded", v["title"])
 
-    # Remove videos whose IDs are no longer approved in review/ (cascades to lists/items).
+    # Remove stale videos only after at least one review has been approved.
+    # Pending reviews must not wipe the production table.
     if approved_ids:
         placeholders = ",".join(["%s"] * len(approved_ids))
         db.execute(f"DELETE FROM videos WHERE id NOT IN ({placeholders})", tuple(approved_ids))
-    else:
-        db.execute("DELETE FROM videos")
