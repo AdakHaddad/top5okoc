@@ -1,0 +1,56 @@
+{
+  "id": "iShLqlkPgAU",
+  "title": "Film Sci-fi Terbaik & Ide Bisnis Buat Masa Depan! #podcastokoc",
+  "published_at": "2026-04-24T09:19:21Z",
+  "lists": [
+    {
+      "topic": "Sci-Fi movies",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Back to the Future",
+          "timestamp_s": 340
+        },
+        {
+          "rank": 2,
+          "name": "Ready Player One",
+          "timestamp_s": 444
+        },
+        {
+          "rank": 3,
+          "name": "Inception",
+          "timestamp_s": 526
+        }
+      ]
+    },
+    {
+      "topic": "Star Wars movies",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Star Wars Universe",
+          "timestamp_s": 838
+        }
+      ]
+    },
+    {
+      "topic": "Sci-Fi movies",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Back to the Future",
+          "timestamp_s": 841
+        },
+        {
+          "rank": 2,
+          "name": "Ready Player One",
+          "timestamp_s": 898
+        }
+      ]
+    }
+  ],
+  "approved": false
+}

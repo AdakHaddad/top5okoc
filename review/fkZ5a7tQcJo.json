@@ -1,0 +1,60 @@
+{
+  "id": "fkZ5a7tQcJo",
+  "title": "Messi pensiun, Oza SEDIH",
+  "published_at": "2026-10-15T12:17:38Z",
+  "lists": [
+    {
+      "topic": "Top 5 Goat",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Filippo Inzaghi",
+          "timestamp_s": 3537
+        },
+        {
+          "rank": 3,
+          "name": "Michael Jordan",
+          "timestamp_s": 3545
+        },
+        {
+          "rank": 1,
+          "name": "LeBron James",
+          "timestamp_s": 3516
+        }
+      ]
+    },
+    {
+      "topic": "Top 5 Goat",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 5,
+          "name": "Manny Pacquiao",
+          "timestamp_s": 3990
+        },
+        {
+          "rank": 4,
+          "name": "Michael Jordan",
+          "timestamp_s": 4032
+        },
+        {
+          "rank": 3,
+          "name": "Roger Federer",
+          "timestamp_s": 3616
+        },
+        {
+          "rank": 2,
+          "name": "Michael Schumacher",
+          "timestamp_s": 4032
+        },
+        {
+          "rank": 1,
+          "name": "Tom Brady",
+          "timestamp_s": 4236
+        }
+      ]
+    }
+  ],
+  "approved": false
+}

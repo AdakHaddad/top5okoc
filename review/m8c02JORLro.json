@@ -1,0 +1,515 @@
+{
+  "id": "m8c02JORLro",
+  "title": "Italy-Indo Kalau Soal KKN 11-12! #podcastokoc",
+  "published_at": "2026-04-17T11:41:16Z",
+  "lists": [
+    {
+      "topic": "Olahraga di Italia selain sepakbola",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 2,
+          "name": "F1",
+          "timestamp_s": 155
+        }
+      ]
+    },
+    {
+      "topic": "Olahraga populer di Italia",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 2,
+          "name": "F1",
+          "timestamp_s": 194
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Meryl Streep",
+          "timestamp_s": 5625
+        },
+        {
+          "rank": 2,
+          "name": "Bill Murray",
+          "timestamp_s": 5803
+        },
+        {
+          "rank": 3,
+          "name": "Sophia Loren",
+          "timestamp_s": 6013
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 6023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 6030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 6050
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 7523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 7528
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 8023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 8030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 8049
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 8519
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 8524
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 8528
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 10523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 10528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 11519
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 11524
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 11528
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 12023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 12030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 12049
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 13602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 13609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 13611
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 15523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 15528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 18602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 18609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 18611
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 20023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 20030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 20049
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 22523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 22528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 25602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 25609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 25611
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 27023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 27030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 27049
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 29523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 29528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 32602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 32609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 32611
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 34023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 34030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 34049
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 36523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 36528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 39602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 39609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 39611
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 41023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 41030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 41049
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 43523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 43528
+        }
+      ]
+    },
+    {
+      "topic": "artis",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "Monica Bellucci",
+          "timestamp_s": 46602
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 46609
+        },
+        {
+          "rank": 3,
+          "name": "Uma Thurman",
+          "timestamp_s": 46611
+        }
+      ]
+    },
+    {
+      "topic": "serial TV",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Sopranos",
+          "timestamp_s": 48023
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 48030
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 48049
+        }
+      ]
+    },
+    {
+      "topic": "film",
+      "speaker": null,
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather part 1 and 2",
+          "timestamp_s": 50523
+        },
+        {
+          "rank": 3,
+          "name": "The Godfather part 3",
+          "timestamp_s": 50528
+        }
+      ]
+    }
+  ],
+  "approved": false
+}
