@@ -11,7 +11,7 @@
      - MAX_NEW_VIDEOS (max new episodes extracted per run, default `10`; increase to `20` or `30` to backfill faster)
 3. Actions > okoc > Run workflow with "list_only" ticked. Check the log lists the right episodes.
 4. Run again unticked. It adds up to 10 oldest unfinished episodes to `review/` (oldest uploads are processed first).
-5. Edit a file there, set `"approved": true`, commit. It loads into the database.
+5. Newly extracted files are approved automatically and loaded into the database by the workflow. To keep a file out of the site, change its `approved` field to `false` before the loader runs.
 
 After that it runs every Monday.
 

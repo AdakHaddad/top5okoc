@@ -288,7 +288,7 @@ for v in videos():
             if not text:
                 raise RuntimeError("no transcript (and direct video URL failed)")
             out = gemini_extract_transcript(text)
-        path.write_text(json.dumps({**v, **out, "approved": False}, ensure_ascii=False, indent=2))
+        path.write_text(json.dumps({**v, **out, "approved": True}, ensure_ascii=False, indent=2))
         print("ok", v["title"])
     except Exception as e:
         failed.add(v["id"])
