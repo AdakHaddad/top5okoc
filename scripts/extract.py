@@ -40,6 +40,11 @@ def get_json(url, body=None, headers={}):
     with urllib.request.urlopen(req, timeout=600) as r:
         return json.load(r)
 
+def get_text(url, headers={}):
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return r.read().decode("utf-8", errors="replace")
+
 def api(path, **q):
     return get_json(f"https://www.googleapis.com/youtube/v3/{path}?" + urllib.parse.urlencode({**q, "key": YT}))
 
@@ -82,6 +87,51 @@ def thumbnail_mentions_okoc(vid):
     save_json(SCANNED_PATH, scanned)
     return result
 
+def vtt_timestamp_to_seconds(ts):
+    # HH:MM:SS.mmm or MM:SS.mmm
+    parts = ts.strip().split(":")
+    if len(parts) == 3:
+        h, m, s = parts
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    elif len(parts) == 2:
+        m, s = parts
+        return int(m) * 60 + float(s)
+    return 0.0
+
+def transcript_text(vid):
+    """Fetch YouTube captions via timedtext API and return plain text with [seconds] prefixes."""
+    langs = ["en", "id", "auto", ""]
+    for lang in langs:
+        params = {"v": vid, "fmt": "vtt"}
+        if lang:
+            params["lang"] = lang
+        url = "https://www.youtube.com/api/timedtext?" + urllib.parse.urlencode(params)
+        try:
+            vtt = get_text(url, headers={"User-Agent": "Mozilla/5.0"})
+        except Exception:
+            continue
+        if not vtt or ("WEBVTT" not in vtt and "-->" not in vtt):
+            continue
+        lines = vtt.splitlines()
+        out = []
+        i = 0
+        while i < len(lines):
+            line = lines[i].strip()
+            if "-->" in line:
+                start = line.split("-->")[0].strip()
+                seconds = int(vtt_timestamp_to_seconds(start))
+                i += 1
+                while i < len(lines) and lines[i].strip() == "":
+                    i += 1
+                if i < len(lines):
+                    text = re.sub(r"<[^>]+>", "", lines[i].strip())
+                    if text:
+                        out.append(f"[{seconds}s] {text}")
+            i += 1
+        if out:
+            return "\n".join(out)
+    return ""
+
 def videos():
     for handle in CHANNELS:
         ch = api("channels", part="contentDetails", forHandle=handle)
@@ -114,11 +164,16 @@ for v in videos():
     if done == 5: break  # backlog drains over several runs
     done += 1
     try:
+        text = transcript_text(v["id"])
+        if not text:
+            raise RuntimeError("no transcript")
         d = get_json(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-            {"contents": [{"parts": [{"file_data": {"file_uri": "https://www.youtube.com/watch?v=" + v["id"]}},
-                                     {"text": PROMPT}]}],
-             "generationConfig": {"responseMimeType": "application/json",
-                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}},
+            {"contents": [{"parts": [
+                {"text": text},
+                {"text": PROMPT},
+            ]}], "generationConfig": {
+                "responseMimeType": "application/json",
+            }},
             {"Content-Type": "application/json", "x-goog-api-key": KEY})
         out = json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
         path.write_text(json.dumps({**v, **out, "approved": False}, ensure_ascii=False, indent=2))
