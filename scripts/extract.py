@@ -129,32 +129,36 @@ def transcript_text(vid):
 
 def yt_dlp_transcript(vid):
     """Download auto captions with yt-dlp into a temp dir and return parsed text."""
-    import subprocess, tempfile
+    import subprocess, tempfile, time as _time
     with tempfile.TemporaryDirectory() as td:
         out = pathlib.Path(td) / vid
-        cmd = [
-            "yt-dlp", "--write-auto-subs", "--sub-lang", "en,id",
-            "--skip-download", "--output", str(out),
-            "https://www.youtube.com/watch?v=" + vid,
-        ]
-        subprocess.run(cmd, cwd=td, capture_output=True, timeout=120)
-        # find any subtitle file yt-dlp wrote
-        sub = None
-        for ext in (".en.vtt", ".id.vtt", ".en.srt", ".id.srt", ".vtt", ".srt"):
-            cand = pathlib.Path(str(out) + ext)
-            if cand.exists():
-                sub = cand
-                break
-        if not sub:
-            # list dir to catch any other naming
-            for p in pathlib.Path(td).iterdir():
-                if p.suffix in (".vtt", ".srt") and vid in p.name:
-                    sub = p
+        # Try a few times with backoff; YouTube rate-limits subtitle fetches (429).
+        for attempt in range(3):
+            cmd = [
+                "yt-dlp", "--write-auto-subs", "--sub-lang", "en,id",
+                "--skip-download", "--output", str(out),
+                "https://www.youtube.com/watch?v=" + vid,
+            ]
+            r = subprocess.run(cmd, cwd=td, capture_output=True, text=True, timeout=120)
+            if r.returncode != 0:
+                print(f"yt-dlp {vid} attempt {attempt+1}: {r.stderr.strip()[:200]}")
+            # find any subtitle file yt-dlp wrote
+            sub = None
+            for ext in (".en.vtt", ".id.vtt", ".en.srt", ".id.srt", ".vtt", ".srt"):
+                cand = pathlib.Path(str(out) + ext)
+                if cand.exists():
+                    sub = cand
                     break
-        if not sub:
-            return ""
-        vtt = sub.read_text(encoding="utf-8", errors="replace")
-        return parse_vtt_text(vtt)
+            if not sub:
+                for p in pathlib.Path(td).iterdir():
+                    if p.suffix in (".vtt", ".srt") and vid in p.name:
+                        sub = p
+                        break
+            if sub:
+                vtt = sub.read_text(encoding="utf-8", errors="replace")
+                return parse_vtt_text(vtt)
+            _time.sleep(5 * (attempt + 1))  # backoff before retry
+        return ""
 
 def parse_vtt_text(vtt):
     """Parse WebVTT/SRT text into '[seconds] text' lines."""
