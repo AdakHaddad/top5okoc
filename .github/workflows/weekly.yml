@@ -12,6 +12,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
       - run: pip install yt-dlp
       - run: python scripts/extract.py
         env:

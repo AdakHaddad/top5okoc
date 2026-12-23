@@ -1,5 +1,5 @@
 # YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos.
-import base64, json, os, pathlib, re, time, urllib.parse, urllib.request
+import base64, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
 
 YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
 CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
@@ -37,8 +37,12 @@ def save_json(path, data):
 
 def get_json(url, body=None, headers={}):
     req = urllib.request.Request(url, body and json.dumps(body).encode(), headers)
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"HTTP {e.code}: {detail}") from e
 
 def get_text(url, headers={}):
     req = urllib.request.Request(url, headers=headers)
@@ -141,7 +145,7 @@ def yt_dlp_transcript(vid):
             ]
             r = subprocess.run(cmd, cwd=td, capture_output=True, text=True, timeout=120)
             if r.returncode != 0:
-                print(f"yt-dlp {vid} attempt {attempt+1}: {r.stderr.strip()[:200]}")
+                print(f"yt-dlp {vid} attempt {attempt+1}: {r.stderr.strip()}")
             # find any subtitle file yt-dlp wrote
             sub = None
             for ext in (".en.vtt", ".id.vtt", ".en.srt", ".id.srt", ".vtt", ".srt"):
@@ -203,6 +207,36 @@ failed = set(load_json(FAILED_PATH, []))
 def save_failed():
     save_json(FAILED_PATH, sorted(failed))
 
+def gemini_extract_youtube(vid):
+    d = get_json(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        {"contents": [{"parts": [
+            {"file_data": {
+                "mime_type": "video/mp4",
+                "file_uri": f"https://www.youtube.com/watch?v={vid}",
+            }},
+            {"text": PROMPT},
+        ]}], "generationConfig": {
+            "responseMimeType": "application/json",
+            "mediaResolution": "MEDIA_RESOLUTION_LOW",
+        }},
+        {"Content-Type": "application/json", "x-goog-api-key": KEY},
+    )
+    return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
+def gemini_extract_transcript(text):
+    d = get_json(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        {"contents": [{"parts": [
+            {"text": text},
+            {"text": PROMPT},
+        ]}], "generationConfig": {
+            "responseMimeType": "application/json",
+        }},
+        {"Content-Type": "application/json", "x-goog-api-key": KEY},
+    )
+    return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
 done = 0
 for v in videos():
     if v["id"] in failed:
@@ -214,18 +248,18 @@ for v in videos():
     if done == 5: break  # backlog drains over several runs
     done += 1
     try:
-        text = transcript_text(v["id"])
-        if not text:
-            raise RuntimeError("no transcript")
-        d = get_json(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-            {"contents": [{"parts": [
-                {"text": text},
-                {"text": PROMPT},
-            ]}], "generationConfig": {
-                "responseMimeType": "application/json",
-            }},
-            {"Content-Type": "application/json", "x-goog-api-key": KEY})
-        out = json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+        out = None
+        # 1) Primary: pass YouTube URL directly to Gemini (no datacenter IP block)
+        try:
+            out = gemini_extract_youtube(v["id"])
+        except Exception as ve:
+            print(f"gemini-video {v['id']} failed: {type(ve).__name__} {ve}")
+        # 2) Fallback: fetch transcript (timedtext / yt-dlp) and send text to Gemini
+        if out is None:
+            text = transcript_text(v["id"])
+            if not text:
+                raise RuntimeError("no transcript (and direct video URL failed)")
+            out = gemini_extract_transcript(text)
         path.write_text(json.dumps({**v, **out, "approved": False}, ensure_ascii=False, indent=2))
         print("ok", v["title"])
     except Exception as e:
