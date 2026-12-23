@@ -99,7 +99,8 @@ def vtt_timestamp_to_seconds(ts):
     return 0.0
 
 def transcript_text(vid):
-    """Fetch YouTube captions via timedtext API and return plain text with [seconds] prefixes."""
+    """Fetch YouTube captions via timedtext API, fall back to yt-dlp auto-subs."""
+    # 1) timedtext API first
     langs = ["en", "id", "auto", ""]
     for lang in langs:
         params = {"v": vid, "fmt": "vtt"}
@@ -112,25 +113,70 @@ def transcript_text(vid):
             continue
         if not vtt or ("WEBVTT" not in vtt and "-->" not in vtt):
             continue
-        lines = vtt.splitlines()
-        out = []
-        i = 0
-        while i < len(lines):
-            line = lines[i].strip()
-            if "-->" in line:
-                start = line.split("-->")[0].strip()
-                seconds = int(vtt_timestamp_to_seconds(start))
-                i += 1
-                while i < len(lines) and lines[i].strip() == "":
-                    i += 1
-                if i < len(lines):
-                    text = re.sub(r"<[^>]+>", "", lines[i].strip())
-                    if text:
-                        out.append(f"[{seconds}s] {text}")
-            i += 1
-        if out:
-            return "\n".join(out)
+        parsed = parse_vtt_text(vtt)
+        if parsed:
+            return parsed
+
+    # 2) yt-dlp auto-subs fallback
+    try:
+        parsed = yt_dlp_transcript(vid)
+        if parsed:
+            return parsed
+    except Exception:
+        pass
+
     return ""
+
+def yt_dlp_transcript(vid):
+    """Download auto captions with yt-dlp into a temp dir and return parsed text."""
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as td:
+        out = pathlib.Path(td) / vid
+        cmd = [
+            "yt-dlp", "--write-auto-subs", "--sub-lang", "en,id",
+            "--skip-download", "--output", str(out),
+            "https://www.youtube.com/watch?v=" + vid,
+        ]
+        subprocess.run(cmd, cwd=td, capture_output=True, timeout=120)
+        # find any subtitle file yt-dlp wrote
+        sub = None
+        for ext in (".en.vtt", ".id.vtt", ".en.srt", ".id.srt", ".vtt", ".srt"):
+            cand = pathlib.Path(str(out) + ext)
+            if cand.exists():
+                sub = cand
+                break
+        if not sub:
+            # list dir to catch any other naming
+            for p in pathlib.Path(td).iterdir():
+                if p.suffix in (".vtt", ".srt") and vid in p.name:
+                    sub = p
+                    break
+        if not sub:
+            return ""
+        vtt = sub.read_text(encoding="utf-8", errors="replace")
+        return parse_vtt_text(vtt)
+
+def parse_vtt_text(vtt):
+    """Parse WebVTT/SRT text into '[seconds] text' lines."""
+    if "WEBVTT" not in vtt and "-->" not in vtt:
+        return ""
+    lines = vtt.splitlines()
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if "-->" in line:
+            start = line.split("-->")[0].strip()
+            seconds = int(vtt_timestamp_to_seconds(start))
+            i += 1
+            while i < len(lines) and lines[i].strip() == "":
+                i += 1
+            if i < len(lines):
+                text = re.sub(r"<[^>]+>", "", lines[i].strip())
+                if text:
+                    out.append(f"[{seconds}s] {text}")
+        i += 1
+    return "\n".join(out) if out else ""
 
 def videos():
     for handle in CHANNELS:
