@@ -14,7 +14,7 @@ FAILED_PATH = OUT / ".failed_videos.json"
 
 PROMPT = """Extract every "top 5" list from this podcast video. timestamp_s is seconds from the start.
 Return JSON: {"lists":[{"topic":str,"speaker":str|null,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}
-Use only what is said. Use null when unsure of speaker or rank. No list: {"lists":[]}."""
+For speaker, identify the person who proposes or gives that particular list. Use the speaker's full name when it is stated or can be identified from the conversation and episode context; use the same name consistently across lists. A guest's name in the title alone does not prove they gave every list. Use null only when the actual speaker cannot be identified confidently. Use only what is said. Use null when unsure of rank. No list: {"lists":[]}."""
 
 THUMBNAIL_URLS = [
     "https://i.ytimg.com/vi/{vid}/maxresdefault.jpg",
