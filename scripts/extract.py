@@ -8,6 +8,7 @@ LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
 SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
 YOUTUBE_COOKIES_B64 = os.environ.get("YOUTUBE_COOKIES_B64", "")
 MAX_THUMB_SCANS = int(os.environ.get("MAX_THUMB_SCANS") or "60")
+MAX_NEW_VIDEOS = int(os.environ.get("MAX_NEW_VIDEOS") or "10")
 OUT = pathlib.Path("review"); OUT.mkdir(exist_ok=True)
 SCANNED_PATH = OUT / ".scanned_thumbnails.json"
 FAILED_PATH = OUT / ".failed_videos.json"
@@ -194,6 +195,7 @@ def parse_vtt_text(vtt):
     return "\n".join(out) if out else ""
 
 def videos():
+    candidates = []
     for handle in CHANNELS:
         ch = api("channels", part="contentDetails", forHandle=handle)
         playlist, page = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"], ""
@@ -201,13 +203,19 @@ def videos():
             d = api("playlistItems", part="snippet,contentDetails", playlistId=playlist,
                     maxResults=50, pageToken=page)
             for i in d["items"]:
-                title = i["snippet"]["title"]
-                vid = i["contentDetails"]["videoId"]
-                if FILTER.search(title) or thumbnail_mentions_okoc(vid):
-                    yield dict(id=vid, title=title,
-                               published_at=i["contentDetails"].get("videoPublishedAt"))
+                candidates.append(dict(
+                    id=i["contentDetails"]["videoId"],
+                    title=i["snippet"]["title"],
+                    published_at=i["contentDetails"].get("videoPublishedAt"),
+                ))
             page = d.get("nextPageToken")
             if not page: break
+
+    # Backfill old uploads first, and spend thumbnail-scan quota in the same order.
+    candidates.sort(key=lambda video: video["published_at"] or "")
+    for video in candidates:
+        if FILTER.search(video["title"]) or thumbnail_mentions_okoc(video["id"]):
+            yield video
 
 failed = set(load_json(FAILED_PATH, []))
 
@@ -265,7 +273,7 @@ for v in videos():
     if LIST_ONLY:
         print(v["published_at"], v["title"]); continue
     if path.exists(): continue
-    if done == 5: break  # backlog drains over several runs
+    if done >= MAX_NEW_VIDEOS: break  # oldest unfinished videos drain first
     done += 1
     try:
         out = None

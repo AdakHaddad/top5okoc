@@ -8,8 +8,9 @@
      - TITLE_FILTER (regex on video titles, default `okoc`)
      - SCAN_THUMBNAILS (set `true` to also Gemini-scan the thumbnail when the title doesn't match; adds one Gemini call per candidate video)
      - MAX_THUMB_SCANS (max new thumbnail Gemini scans per run, default `60`)
+     - MAX_NEW_VIDEOS (max new episodes extracted per run, default `10`; increase to `20` or `30` to backfill faster)
 3. Actions > okoc > Run workflow with "list_only" ticked. Check the log lists the right episodes.
-4. Run again unticked. It adds up to 5 episodes to `review/`.
+4. Run again unticked. It adds up to 10 oldest unfinished episodes to `review/` (oldest uploads are processed first).
 5. Edit a file there, set `"approved": true`, commit. It loads into the database.
 
 After that it runs every Monday.

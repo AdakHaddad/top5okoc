@@ -24,6 +24,7 @@ jobs:
           LIST_ONLY: ${{ inputs.list_only }}
           SCAN_THUMBNAILS: ${{ vars.SCAN_THUMBNAILS }}
           MAX_THUMB_SCANS: ${{ vars.MAX_THUMB_SCANS }}
+          MAX_NEW_VIDEOS: ${{ vars.MAX_NEW_VIDEOS || '10' }}
       - run: |
           git config user.name okoc-bot
           git config user.email actions@users.noreply.github.com
