@@ -1,4 +1,4 @@
-"""YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos."""
+# YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos.
 import base64, json, os, pathlib, re, time, urllib.parse, urllib.request
 
 YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
