@@ -6,6 +6,7 @@ CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
 FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or "okoc", re.I)
 LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
 SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
+YOUTUBE_COOKIES_B64 = os.environ.get("YOUTUBE_COOKIES_B64", "")
 MAX_THUMB_SCANS = int(os.environ.get("MAX_THUMB_SCANS") or "60")
 OUT = pathlib.Path("review"); OUT.mkdir(exist_ok=True)
 SCANNED_PATH = OUT / ".scanned_thumbnails.json"
@@ -136,13 +137,19 @@ def yt_dlp_transcript(vid):
     import subprocess, tempfile, time as _time
     with tempfile.TemporaryDirectory() as td:
         out = pathlib.Path(td) / vid
+        cookies = None
+        if YOUTUBE_COOKIES_B64:
+            cookies = pathlib.Path(td) / "youtube-cookies.txt"
+            cookies.write_bytes(base64.b64decode(YOUTUBE_COOKIES_B64, validate=True))
         # Try a few times with backoff; YouTube rate-limits subtitle fetches (429).
         for attempt in range(3):
             cmd = [
                 "yt-dlp", "--write-auto-subs", "--sub-lang", "en,id",
                 "--skip-download", "--output", str(out),
-                "https://www.youtube.com/watch?v=" + vid,
             ]
+            if cookies:
+                cmd.extend(["--cookies", str(cookies)])
+            cmd.append("https://www.youtube.com/watch?v=" + vid)
             r = subprocess.run(cmd, cwd=td, capture_output=True, text=True, timeout=120)
             if r.returncode != 0:
                 print(f"yt-dlp {vid} attempt {attempt+1}: {r.stderr.strip()}")

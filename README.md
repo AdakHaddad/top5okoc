@@ -2,8 +2,9 @@
 
 1. Push this folder to a GitHub repo (branch `main`) and link the repo to a Netlify site. Deploying creates the tables.
 2. In GitHub, Settings > Secrets and variables > Actions:
-   - Secrets: YOUTUBE_API_KEY, GEMINI_API_KEY, DATABASE_URL (production Netlify Database connection string)
+   - Secrets: YOUTUBE_API_KEY, GEMINI_API_KEY, DATABASE_URL (production Netlify Database connection string). If YouTube blocks caption downloads, add `YOUTUBE_COOKIES_B64` as a base64-encoded Netscape-format cookies file exported from a signed-in YouTube browser.
    - Variables:
+     - GEMINI_MODEL (default `gemini-3.5-flash-lite`)
      - TITLE_FILTER (regex on video titles, default `okoc`)
      - SCAN_THUMBNAILS (set `true` to also Gemini-scan the thumbnail when the title doesn't match; adds one Gemini call per candidate video)
      - MAX_THUMB_SCANS (max new thumbnail Gemini scans per run, default `60`)
@@ -12,3 +13,5 @@
 5. Edit a file there, set `"approved": true`, commit. It loads into the database.
 
 After that it runs every Monday.
+
+To create the cookie secret, export YouTube cookies in Netscape format and base64-encode the file locally (for example, `base64 -w 0 cookies.txt` on Linux). Add the resulting string as the GitHub Actions secret `YOUTUBE_COOKIES_B64`; never commit the cookies file. Cookies expire, so export and update the secret again if YouTube later rejects it. Without this secret, the scraper still tries public timedtext captions and then unauthenticated `yt-dlp`.
