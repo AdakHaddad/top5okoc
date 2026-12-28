@@ -1,0 +1,126 @@
+{
+  "id": "6GAfwqZgUis",
+  "title": "Pengen Ketemu Nabi #podcastokoc",
+  "published_at": "2026-03-14T13:59:22Z",
+  "lists": [
+    {
+      "topic": "nabi yang ingin ditemui",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Nabi Adam",
+          "timestamp_s": 337
+        },
+        {
+          "rank": 2,
+          "name": "Nabi Nuh",
+          "timestamp_s": 615
+        },
+        {
+          "rank": 3,
+          "name": "Nabi Isa",
+          "timestamp_s": 752
+        }
+      ]
+    },
+    {
+      "topic": "aktor atau komika luar yang ingin ditemui selain Jim Carrey",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Adam Sandler",
+          "timestamp_s": 1843
+        }
+      ]
+    },
+    {
+      "topic": "film Adam Sandler favorit",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Longest Yard",
+          "timestamp_s": 1929
+        },
+        {
+          "rank": 2,
+          "name": "Just Go with It",
+          "timestamp_s": 1939
+        }
+      ]
+    },
+    {
+      "topic": "film Leonardo DiCaprio favorit",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Catch Me If You Can",
+          "timestamp_s": 2306
+        },
+        {
+          "rank": 2,
+          "name": "Romeo + Juliet",
+          "timestamp_s": 2315
+        }
+      ]
+    },
+    {
+      "topic": "musisi atau rapper favorit",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Eminem",
+          "timestamp_s": 1216
+        }
+      ]
+    },
+    {
+      "topic": "film Jim Carrey favorit",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Bruce Almighty",
+          "timestamp_s": 1612
+        },
+        {
+          "rank": 2,
+          "name": "Yes Man",
+          "timestamp_s": 1621
+        }
+      ]
+    },
+    {
+      "topic": "film Jim Carrey favorit menurut Oza",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Liar Liar",
+          "timestamp_s": 1732
+        },
+        {
+          "rank": 2,
+          "name": "The Mask",
+          "timestamp_s": 1747
+        }
+      ]
+    },
+    {
+      "topic": "musisi favorit",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "John Mayer",
+          "timestamp_s": 1198
+        }
+      ]
+    }
+  ],
+  "approved": true
+}
