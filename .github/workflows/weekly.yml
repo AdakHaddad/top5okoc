@@ -1,9 +1,14 @@
 name: okoc
 on:
-  schedule: [{ cron: "0 2 * * 1" }]   # Monday 09:00 WIB
+  schedule: [{ cron: "0 2 * * *" }]   # Daily 09:00 WIB while backfilling
   workflow_dispatch:
     inputs:
       list_only: { description: "Only list matching titles", type: boolean, default: false }
+      title_filter: { description: "Title regex; use .* to scan every upload", type: string, default: "okoc" }
+      max_new_videos: { description: "Oldest unfinished episodes to process", type: number, default: 30 }
+      scan_thumbnails: { description: "Check thumbnails when the title misses OKOC", type: boolean, default: false }
+      max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
+      retry_failed: { description: "Retry videos that failed in earlier runs", type: boolean, default: false }
   push: { branches: [main], paths: ["review/**", "aliases.json", "scripts/**", "package.json", "netlify/functions/**"] }
 jobs:
   extract:
@@ -20,30 +25,26 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
-          TITLE_FILTER: ${{ vars.TITLE_FILTER }}
+          TITLE_FILTER: ${{ inputs.title_filter || vars.TITLE_FILTER || 'okoc' }}
           LIST_ONLY: ${{ inputs.list_only }}
-          SCAN_THUMBNAILS: ${{ vars.SCAN_THUMBNAILS }}
-          MAX_THUMB_SCANS: ${{ vars.MAX_THUMB_SCANS }}
-          MAX_NEW_VIDEOS: ${{ vars.MAX_NEW_VIDEOS || '10' }}
+          SCAN_THUMBNAILS: ${{ github.event_name == 'workflow_dispatch' && (inputs.scan_thumbnails && 'true' || 'false') || vars.SCAN_THUMBNAILS || 'false' }}
+          MAX_THUMB_SCANS: ${{ inputs.max_thumb_scans || vars.MAX_THUMB_SCANS || '60' }}
+          MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '20' }}
+          RETRY_FAILED: ${{ inputs.retry_failed }}
       - run: |
           git config user.name okoc-bot
           git config user.email actions@users.noreply.github.com
           git add review
           git diff --cached --quiet || (git commit -m "new episodes to review" && git push)
   load:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: extract
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (needs.extract.result == 'success' || needs.extract.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ -n "$TURSO_DATABASE_URL" ] && [ -n "$TURSO_AUTH_TOKEN" ]; then
-            npm install
-            node scripts/load-turso.mjs
-          else
-            pip install -r scripts/requirements.txt
-            python scripts/load.py
-          fi
+          npm install
+          node scripts/load-turso.mjs
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}

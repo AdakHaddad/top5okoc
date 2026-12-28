@@ -9,6 +9,7 @@ SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
 YOUTUBE_COOKIES_B64 = os.environ.get("YOUTUBE_COOKIES_B64", "")
 MAX_THUMB_SCANS = int(os.environ.get("MAX_THUMB_SCANS") or "60")
 MAX_NEW_VIDEOS = int(os.environ.get("MAX_NEW_VIDEOS") or "10")
+RETRY_FAILED = os.environ.get("RETRY_FAILED") == "true"
 OUT = pathlib.Path("review"); OUT.mkdir(exist_ok=True)
 SCANNED_PATH = OUT / ".scanned_thumbnails.json"
 FAILED_PATH = OUT / ".failed_videos.json"
@@ -213,7 +214,11 @@ def videos():
 
     # Backfill old uploads first, and spend thumbnail-scan quota in the same order.
     candidates.sort(key=lambda video: video["published_at"] or "")
+    seen = set()
     for video in candidates:
+        if video["id"] in seen:
+            continue
+        seen.add(video["id"])
         if FILTER.search(video["title"]) or thumbnail_mentions_okoc(video["id"]):
             yield video
 
@@ -265,14 +270,25 @@ def gemini_extract_transcript(text):
     )
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
+matched = list(videos())
+existing = {v["id"] for v in matched if (OUT / f"{v['id']}.json").exists()}
+pending = [v for v in matched if v["id"] not in existing and (RETRY_FAILED or v["id"] not in failed)]
+print(f"matched {len(matched)} videos; extracted {len(existing)}; pending {len(pending)}; previously failed {len(failed)}")
+
+if LIST_ONLY:
+    for v in matched:
+        if v["id"] in existing:
+            state = "done"
+        elif v["id"] in failed and not RETRY_FAILED:
+            state = "failed"
+        else:
+            state = "pending"
+        print(state, v["published_at"], v["title"])
+    raise SystemExit(0)
+
 done = 0
-for v in videos():
-    if v["id"] in failed:
-        continue
+for v in pending:
     path = OUT / f"{v['id']}.json"
-    if LIST_ONLY:
-        print(v["published_at"], v["title"]); continue
-    if path.exists(): continue
     if done >= MAX_NEW_VIDEOS: break  # oldest unfinished videos drain first
     done += 1
     try:
@@ -289,6 +305,8 @@ for v in videos():
                 raise RuntimeError("no transcript (and direct video URL failed)")
             out = gemini_extract_transcript(text)
         path.write_text(json.dumps({**v, **out, "approved": True}, ensure_ascii=False, indent=2))
+        failed.discard(v["id"])
+        save_failed()
         print("ok", v["title"])
     except Exception as e:
         failed.add(v["id"])
