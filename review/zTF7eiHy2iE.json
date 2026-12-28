@@ -1,0 +1,139 @@
+{
+  "id": "zTF7eiHy2iE",
+  "title": "Kami Wibu & Kami Bangga! Jauh-jauh Buat yang gak Suka Anime! #podcastOKOC",
+  "published_at": "2026-02-28T07:46:53Z",
+  "lists": [
+    {
+      "topic": "anime favorit ozza rangkuti",
+      "speaker": "Ozza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Attack on Titan",
+          "timestamp_s": 305
+        },
+        {
+          "rank": 2,
+          "name": "Dr. Stone",
+          "timestamp_s": 305
+        },
+        {
+          "rank": 3,
+          "name": "Merah Putih One For All",
+          "timestamp_s": 306
+        }
+      ]
+    },
+    {
+      "topic": "anime favorit bang arya",
+      "speaker": "Arya Novriano",
+      "items": [
+        {
+          "rank": 1,
+          "name": "One Piece",
+          "timestamp_s": 335
+        },
+        {
+          "rank": 2,
+          "name": "Naruto",
+          "timestamp_s": 395
+        },
+        {
+          "rank": 3,
+          "name": "Gintama",
+          "timestamp_s": 619
+        },
+        {
+          "rank": 4,
+          "name": "Bleach",
+          "timestamp_s": 721
+        },
+        {
+          "rank": 5,
+          "name": "Slam Dunk",
+          "timestamp_s": 734
+        },
+        {
+          "rank": 6,
+          "name": "Detektif Conan",
+          "timestamp_s": 737
+        }
+      ]
+    },
+    {
+      "topic": "anime favorit oslo ibrahim",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Bleach",
+          "timestamp_s": 1297
+        },
+        {
+          "rank": 2,
+          "name": "Prince of Tennis",
+          "timestamp_s": 1326
+        },
+        {
+          "rank": 3,
+          "name": "Bakuman",
+          "timestamp_s": 1341
+        }
+      ]
+    },
+    {
+      "topic": "anime favorit bang arya",
+      "speaker": "Arya Novriano",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Gintama",
+          "timestamp_s": 1515
+        },
+        {
+          "rank": 2,
+          "name": "Haikyu",
+          "timestamp_s": 1646
+        },
+        {
+          "rank": 3,
+          "name": "Demon Slayer",
+          "timestamp_s": 1709
+        }
+      ]
+    },
+    {
+      "topic": "anime favorit oslo ibrahim",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Trigun",
+          "timestamp_s": 4420
+        },
+        {
+          "rank": 2,
+          "name": "Gogeta",
+          "timestamp_s": 4427
+        }
+      ]
+    },
+    {
+      "topic": "anime favorit oslo ibrahim",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Tranks",
+          "timestamp_s": 4420
+        },
+        {
+          "rank": 2,
+          "name": "Gogeta",
+          "timestamp_s": 4427
+        }
+      ]
+    }
+  ],
+  "approved": true
+}
