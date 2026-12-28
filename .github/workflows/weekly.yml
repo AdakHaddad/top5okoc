@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       list_only: { description: "Only list matching titles", type: boolean, default: false }
-  push: { branches: [main], paths: ["review/**", "aliases.json", "scripts/**"] }
+  push: { branches: [main], paths: ["review/**", "aliases.json", "scripts/**", "package.json", "netlify/functions/**"] }
 jobs:
   extract:
     if: github.event_name != 'push' || github.actor != 'okoc-bot'
@@ -31,10 +31,19 @@ jobs:
           git add review
           git diff --cached --quiet || (git commit -m "new episodes to review" && git push)
   load:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -r scripts/requirements.txt && python scripts/load.py
+      - run: |
+          if [ -n "$TURSO_DATABASE_URL" ] && [ -n "$TURSO_AUTH_TOKEN" ]; then
+            npm install
+            node scripts/load-turso.mjs
+          else
+            pip install -r scripts/requirements.txt
+            python scripts/load.py
+          fi
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}

@@ -1,1 +1,1 @@
-{"name":"okoc-top5","private":true,"type":"module","dependencies":{"@netlify/database":"latest"}}
+{"name":"okoc-top5","private":true,"type":"module","dependencies":{"@libsql/client":"latest","@netlify/database":"latest"}}
