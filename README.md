@@ -16,7 +16,7 @@
 
 The dashboard only includes explicit Top 3, Top 5, and Honorable Mention compilations. Each compilation must have a confidently identified speaker and a topic. Top 3 and Top 5 lists must have exactly 3 or 5 distinct picks ranked in order; honorable mentions are stored separately with unranked items. Known host-name variants are normalized to Oza Rangkuti, Kemal Palevi, and Oslo Ibrahim; guest names remain attributed as stated.
 
-Legacy review files without a compilation type, a speaker, or complete list contents are treated as unfinished and re-extracted by the normal oldest-first backfill. The Turso loader also filters out invalid or untyped records and refuses to replace the database when it finds no valid compilations.
+Legacy review files without the current curation version, a compilation type, a speaker, or complete list contents are treated as unfinished and re-extracted by the normal oldest-first backfill. The Turso loader also filters out invalid or untyped records and refuses to replace the database when it finds no valid compilations.
 
 After that it runs daily with a default cap of 20 and only processes new matching episodes once the backfill is complete.
 

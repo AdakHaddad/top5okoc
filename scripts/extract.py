@@ -29,6 +29,7 @@ SPEAKER_ALIASES = {
 }
 
 COMPILATION_TYPES = {"top_3", "top_5", "honorable_mention"}
+CURATION_VERSION = 2
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
@@ -98,7 +99,12 @@ def is_curated_record(path):
     try:
         record = json.loads(path.read_text())
         curated, rejected = curate_lists(record.get("lists"))
-        return record.get("approved") is True and rejected == 0 and len(curated) == len(record.get("lists", []))
+        return (
+            record.get("approved") is True
+            and record.get("curation_version") == CURATION_VERSION
+            and rejected == 0
+            and len(curated) == len(record.get("lists", []))
+        )
     except Exception:
         return False
 
@@ -397,7 +403,12 @@ for v in pending:
         curated, rejected = curate_lists(out["lists"])
         if rejected:
             print(f"curation {v['id']}: withheld {rejected} incomplete, untyped, or unattributed list(s)")
-        path.write_text(json.dumps({**v, "lists": curated, "approved": True}, ensure_ascii=False, indent=2))
+        path.write_text(json.dumps({
+            **v,
+            "lists": curated,
+            "curation_version": CURATION_VERSION,
+            "approved": True,
+        }, ensure_ascii=False, indent=2))
         failed.discard(v["id"])
         save_failed()
         print("ok", v["title"])
