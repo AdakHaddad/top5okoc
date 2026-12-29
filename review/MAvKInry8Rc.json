@@ -2,74 +2,7 @@
   "id": "MAvKInry8Rc",
   "title": "Kok Membun*h Cicak Dapat Pahala?? #podcastokoc",
   "published_at": "2026-03-12T11:51:19Z",
-  "lists": [
-    {
-      "topic": "binatang yang paling nggak disukai",
-      "speaker": "Oza Rangkuti",
-      "items": [
-        {
-          "rank": 1,
-          "name": "cicak",
-          "timestamp_s": 351
-        },
-        {
-          "rank": 2,
-          "name": "ular",
-          "timestamp_s": 441
-        },
-        {
-          "rank": 3,
-          "name": "anjing",
-          "timestamp_s": 837
-        },
-        {
-          "rank": 4,
-          "name": "megalodon",
-          "timestamp_s": 1598
-        }
-      ]
-    },
-    {
-      "topic": "binatang buas yang paling seram",
-      "speaker": "Oza Rangkuti",
-      "items": [
-        {
-          "rank": 1,
-          "name": "megalodon",
-          "timestamp_s": 1702
-        },
-        {
-          "rank": 2,
-          "name": "dinosaurus",
-          "timestamp_s": 1707
-        },
-        {
-          "rank": 3,
-          "name": "anaconda",
-          "timestamp_s": 1715
-        },
-        {
-          "rank": 4,
-          "name": "king kobra",
-          "timestamp_s": 1716
-        },
-        {
-          "rank": 5,
-          "name": "harimau",
-          "timestamp_s": 1746
-        },
-        {
-          "rank": 6,
-          "name": "singa",
-          "timestamp_s": 1746
-        },
-        {
-          "rank": 7,
-          "name": "citah",
-          "timestamp_s": 1747
-        }
-      ]
-    }
-  ],
+  "lists": [],
+  "curation_version": 2,
   "approved": true
 }

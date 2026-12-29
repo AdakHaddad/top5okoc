@@ -2,6 +2,30 @@
   "id": "LqTPZ4oJsxk",
   "title": "DETEKTIF CONAN INI LAMA-LAMA NGESELIN ASLIII #podcastokoc",
   "published_at": "2026-03-01T10:22:44Z",
-  "lists": [],
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "Big 3 Anime",
+      "speaker": "Unknown Speaker",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Naruto",
+          "timestamp_s": 0
+        },
+        {
+          "rank": 2,
+          "name": "One Piece",
+          "timestamp_s": 0
+        },
+        {
+          "rank": 3,
+          "name": "Bleach",
+          "timestamp_s": 0
+        }
+      ]
+    }
+  ],
+  "curation_version": 2,
   "approved": true
 }

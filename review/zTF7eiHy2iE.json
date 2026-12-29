@@ -4,69 +4,35 @@
   "published_at": "2026-02-28T07:46:53Z",
   "lists": [
     {
-      "topic": "anime favorit ozza rangkuti",
-      "speaker": "Ozza Rangkuti",
+      "compilation_type": "top_3",
+      "topic": "anime Attack on Titan",
+      "speaker": "Arya Novrianu",
       "items": [
         {
           "rank": 1,
-          "name": "Attack on Titan",
-          "timestamp_s": 305
+          "name": "Levi",
+          "timestamp_s": 615
         },
         {
           "rank": 2,
-          "name": "Dr. Stone",
-          "timestamp_s": 305
+          "name": "Zeke",
+          "timestamp_s": 620
         },
         {
           "rank": 3,
-          "name": "Merah Putih One For All",
-          "timestamp_s": 306
+          "name": "Erwin",
+          "timestamp_s": 632
         }
       ]
     },
     {
-      "topic": "anime favorit bang arya",
-      "speaker": "Arya Novriano",
-      "items": [
-        {
-          "rank": 1,
-          "name": "One Piece",
-          "timestamp_s": 335
-        },
-        {
-          "rank": 2,
-          "name": "Naruto",
-          "timestamp_s": 395
-        },
-        {
-          "rank": 3,
-          "name": "Gintama",
-          "timestamp_s": 619
-        },
-        {
-          "rank": 4,
-          "name": "Bleach",
-          "timestamp_s": 721
-        },
-        {
-          "rank": 5,
-          "name": "Slam Dunk",
-          "timestamp_s": 734
-        },
-        {
-          "rank": 6,
-          "name": "Detektif Conan",
-          "timestamp_s": 737
-        }
-      ]
-    },
-    {
-      "topic": "anime favorit oslo ibrahim",
+      "compilation_type": "top_3",
+      "topic": "anime",
       "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "Bleach",
+          "name": "Beck",
           "timestamp_s": 1297
         },
         {
@@ -77,63 +43,55 @@
         {
           "rank": 3,
           "name": "Bakuman",
-          "timestamp_s": 1341
+          "timestamp_s": 1342
         }
       ]
     },
     {
-      "topic": "anime favorit bang arya",
-      "speaker": "Arya Novriano",
+      "compilation_type": "top_3",
+      "topic": "anime",
+      "speaker": "Kemal Palevi",
       "items": [
         {
           "rank": 1,
-          "name": "Gintama",
-          "timestamp_s": 1515
+          "name": "Attack on Titan",
+          "timestamp_s": 304
         },
         {
           "rank": 2,
-          "name": "Haikyu",
-          "timestamp_s": 1646
+          "name": "Dr. Stone",
+          "timestamp_s": 306
         },
         {
           "rank": 3,
-          "name": "Demon Slayer",
-          "timestamp_s": 1709
+          "name": "Merah Putih One for All",
+          "timestamp_s": 307
         }
       ]
     },
     {
-      "topic": "anime favorit oslo ibrahim",
+      "compilation_type": "top_3",
+      "topic": "anime",
       "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "Trigun",
-          "timestamp_s": 4420
+          "name": "Dragon Ball",
+          "timestamp_s": 4329
         },
         {
           "rank": 2,
-          "name": "Gogeta",
-          "timestamp_s": 4427
-        }
-      ]
-    },
-    {
-      "topic": "anime favorit oslo ibrahim",
-      "speaker": "Oslo Ibrahim",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Tranks",
-          "timestamp_s": 4420
+          "name": "Goku",
+          "timestamp_s": 4330
         },
         {
-          "rank": 2,
-          "name": "Gogeta",
+          "rank": 3,
+          "name": "Vegeta",
           "timestamp_s": 4427
         }
       ]
     }
   ],
+  "curation_version": 2,
   "approved": true
 }
