@@ -12,6 +12,12 @@
 4. For backfill, run it unticked with a batch size up to 30. Keep the title regex as `okoc`, or use `.*` to scan every upload from both configured channels. Enable thumbnail scanning to find OKOC episodes whose titles omit OKOC; raise the thumbnail scan cap and repeat dispatches until pending reaches zero.
 5. Newly extracted files are approved automatically and loaded into Turso after extraction. To keep a file out of the dashboard, change its `approved` field to `false` before the loader runs.
 
+## Dataset rules
+
+The dashboard only includes explicit Top 3, Top 5, and Honorable Mention compilations. Each compilation must have a confidently identified speaker and a topic. Top 3 and Top 5 lists must have exactly 3 or 5 distinct picks ranked in order; honorable mentions are stored separately with unranked items. Known host-name variants are normalized to Oza Rangkuti, Kemal Palevi, and Oslo Ibrahim; guest names remain attributed as stated.
+
+Legacy review files without a compilation type, a speaker, or complete list contents are treated as unfinished and re-extracted by the normal oldest-first backfill. The Turso loader also filters out invalid or untyped records and refuses to replace the database when it finds no valid compilations.
+
 After that it runs daily with a default cap of 20 and only processes new matching episodes once the backfill is complete.
 
 To create the cookie secret, export YouTube cookies in Netscape format and base64-encode the file locally (for example, `base64 -w 0 cookies.txt` on Linux). Add the resulting string as the GitHub Actions secret `YOUTUBE_COOKIES_B64`; never commit the cookies file. Cookies expire, so export and update the secret again if YouTube later rejects it. Without this secret, the scraper still tries public timedtext captions and then unauthenticated `yt-dlp`.

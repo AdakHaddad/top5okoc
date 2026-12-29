@@ -13,6 +13,51 @@ const aliasData = JSON.parse(await readFile("aliases.json", "utf8"));
 const aliases = new Map(
   Object.entries(aliasData).map(([key, value]) => [normalize(key), value]),
 );
+const speakerAliases = new Map([
+  ["oza rangkuti", "Oza Rangkuti"],
+  ["ozza rangkuti", "Oza Rangkuti"],
+  ["aozora rangkuti", "Oza Rangkuti"],
+  ["kemal palevi", "Kemal Palevi"],
+  ["oslo ibrahim", "Oslo Ibrahim"],
+]);
+const compilationCounts = new Map([
+  ["top_3", 3],
+  ["top_5", 5],
+  ["honorable_mention", null],
+]);
+
+function curateList(list) {
+  if (!list || typeof list !== "object" || !compilationCounts.has(list.compilation_type)) return null;
+  if (typeof list.topic !== "string" || !list.topic.trim() || !Array.isArray(list.items)) return null;
+  if (typeof list.speaker !== "string" || !list.speaker.trim()) return null;
+  const speakerName = normalize(list.speaker);
+  const speaker = speakerAliases.get(speakerName) || list.speaker.trim().split(/\s+/).join(" ");
+  const expected = compilationCounts.get(list.compilation_type);
+  if (expected !== null && list.items.length !== expected) return null;
+  if (expected === null && (list.items.length < 1 || list.items.length > 5)) return null;
+
+  const names = new Set();
+  const items = [];
+  for (const [index, item] of list.items.entries()) {
+    if (!item || typeof item !== "object" || typeof item.name !== "string" || !item.name.trim()) return null;
+    if (!Number.isInteger(item.timestamp_s) || item.timestamp_s < 0) return null;
+    const rank = expected === null ? null : index + 1;
+    if (item.rank !== rank) return null;
+    const name = item.name.trim().split(/\s+/).join(" ");
+    const key = normalize(name);
+    if (names.has(key)) return null;
+    names.add(key);
+    items.push({ rank, name, timestamp_s: item.timestamp_s });
+  }
+
+  return {
+    compilation_type: list.compilation_type,
+    topic: list.topic.trim().split(/\s+/).join(" "),
+    speaker,
+    items,
+  };
+}
+
 const files = (await readdir(reviewDir))
   .filter((file) => file.endsWith(".json") && !file.startsWith("."))
   .sort();
@@ -24,7 +69,8 @@ for (const file of files) {
   if (!video.id || !video.title || !Array.isArray(video.lists)) {
     throw new Error(`Invalid approved review file: ${file}`);
   }
-  videos.push(video);
+  const lists = video.lists.map(curateList).filter(Boolean);
+  if (lists.length) videos.push({ ...video, lists });
 }
 
 if (videos.length === 0) {
@@ -48,7 +94,8 @@ const statements = [
       id TEXT PRIMARY KEY,
       video_id TEXT NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
       topic TEXT NOT NULL,
-      speaker TEXT
+      speaker TEXT,
+      compilation_type TEXT NOT NULL
     )`,
   },
   {
@@ -77,8 +124,8 @@ for (const video of videos) {
   video.lists.forEach((list, listIndex) => {
     const listId = `${video.id}:${listIndex}`;
     statements.push({
-      sql: "INSERT INTO lists (id, video_id, topic, speaker) VALUES (?, ?, ?, ?)",
-      args: [listId, video.id, list.topic || "", list.speaker ?? null],
+      sql: "INSERT INTO lists (id, video_id, topic, speaker, compilation_type) VALUES (?, ?, ?, ?, ?)",
+      args: [listId, video.id, list.topic, list.speaker, list.compilation_type],
     });
     listCount += 1;
     for (const item of list.items || []) {
@@ -102,6 +149,10 @@ for (const video of videos) {
 
 const db = createClient({ url, authToken });
 try {
+  const columns = await db.execute("PRAGMA table_info(lists)");
+  if (columns.rows.length && !columns.rows.some((column) => column.name === "compilation_type")) {
+    await db.execute("ALTER TABLE lists ADD COLUMN compilation_type TEXT");
+  }
   await db.batch(statements, "write");
   console.log(`loaded ${videos.length} videos, ${listCount} lists, ${itemCount} items into Turso`);
 } finally {

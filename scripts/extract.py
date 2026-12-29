@@ -14,9 +14,93 @@ OUT = pathlib.Path("review"); OUT.mkdir(exist_ok=True)
 SCANNED_PATH = OUT / ".scanned_thumbnails.json"
 FAILED_PATH = OUT / ".failed_videos.json"
 
-PROMPT = """Extract every "top 5" list from this podcast video. timestamp_s is seconds from the start.
-Return JSON: {"lists":[{"topic":str,"speaker":str|null,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}
-For speaker, identify the person who proposes or gives that particular list. Use the speaker's full name when it is stated or can be identified from the conversation and episode context; use the same name consistently across lists. A guest's name in the title alone does not prove they gave every list. Use null only when the actual speaker cannot be identified confidently. Use only what is said. Use null when unsure of rank. No list: {"lists":[]}."""
+PROMPT = """Extract only explicit ranked-list compilations from this podcast video. Keep a compilation only when the speaker clearly frames it as a Top 3, Top 5, or Honorable Mention list. Exclude ordinary conversation, loose recommendations, incomplete lists, and topics that are not explicitly presented as one of those formats.
+
+Return JSON exactly as: {"lists":[{"compilation_type":"top_3"|"top_5"|"honorable_mention","topic":str,"speaker":str,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}
+
+The speaker is the person who gives that specific list, not automatically the host or guest named in the episode title. Identify the speaker confidently from what is said in the video; if unclear, omit that compilation. Use consistent full names. For top_3 include exactly 3 distinct items ranked 1, 2, 3. For top_5 include exactly 5 distinct items ranked 1 through 5. For honorable_mention include only items explicitly called honorable mentions, with rank null. Do not combine the honorable mentions into the ranked top list. Timestamps are seconds from the start. If there are no qualifying compilations, return {"lists":[]}."""
+
+SPEAKER_ALIASES = {
+    "oza rangkuti": "Oza Rangkuti",
+    "ozza rangkuti": "Oza Rangkuti",
+    "aozora rangkuti": "Oza Rangkuti",
+    "kemal palevi": "Kemal Palevi",
+    "oslo ibrahim": "Oslo Ibrahim",
+}
+
+COMPILATION_TYPES = {"top_3", "top_5", "honorable_mention"}
+
+def normalize_speaker(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    name = " ".join(value.split())
+    return SPEAKER_ALIASES.get(name.casefold(), name)
+
+def curate_lists(raw_lists):
+    """Keep only complete, explicitly typed lists with an attributed speaker."""
+    curated = []
+    rejected = 0
+    if not isinstance(raw_lists, list):
+        return curated, 1
+    for raw in raw_lists:
+        if not isinstance(raw, dict):
+            rejected += 1
+            continue
+        kind = raw.get("compilation_type")
+        speaker = normalize_speaker(raw.get("speaker"))
+        topic = raw.get("topic")
+        items = raw.get("items")
+        if kind not in COMPILATION_TYPES or not speaker or not isinstance(topic, str) or not topic.strip() or not isinstance(items, list):
+            rejected += 1
+            continue
+        required_count = {"top_3": 3, "top_5": 5}.get(kind)
+        if (required_count is not None and len(items) != required_count) or (kind == "honorable_mention" and not 1 <= len(items) <= 5):
+            rejected += 1
+            continue
+        normalized_items = []
+        names = set()
+        valid = True
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                valid = False
+                break
+            name = item.get("name")
+            timestamp = item.get("timestamp_s")
+            rank = item.get("rank")
+            if not isinstance(name, str) or not name.strip() or not isinstance(timestamp, int) or timestamp < 0:
+                valid = False
+                break
+            name = " ".join(name.split())
+            key = name.casefold()
+            if key in names:
+                valid = False
+                break
+            names.add(key)
+            expected_rank = index + 1 if required_count is not None else None
+            if rank != expected_rank:
+                valid = False
+                break
+            normalized_items.append({"rank": expected_rank, "name": name, "timestamp_s": timestamp})
+        if not valid:
+            rejected += 1
+            continue
+        curated.append({
+            "compilation_type": kind,
+            "topic": " ".join(topic.split()),
+            "speaker": speaker,
+            "items": normalized_items,
+        })
+    return curated, rejected
+
+def is_curated_record(path):
+    if not path.exists():
+        return False
+    try:
+        record = json.loads(path.read_text())
+        curated, rejected = curate_lists(record.get("lists"))
+        return record.get("approved") is True and rejected == 0 and len(curated) == len(record.get("lists", []))
+    except Exception:
+        return False
 
 THUMBNAIL_URLS = [
     "https://i.ytimg.com/vi/{vid}/maxresdefault.jpg",
@@ -271,8 +355,12 @@ def gemini_extract_transcript(text):
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
 matched = list(videos())
-existing = {v["id"] for v in matched if (OUT / f"{v['id']}.json").exists()}
-pending = [v for v in matched if v["id"] not in existing and (RETRY_FAILED or v["id"] not in failed)]
+existing = {v["id"] for v in matched if is_curated_record(OUT / f"{v['id']}.json")}
+pending = [
+    v for v in matched
+    if v["id"] not in existing
+    and (RETRY_FAILED or v["id"] not in failed or (OUT / f"{v['id']}.json").exists())
+]
 print(f"matched {len(matched)} videos; extracted {len(existing)}; pending {len(pending)}; previously failed {len(failed)}")
 
 if LIST_ONLY:
@@ -304,7 +392,12 @@ for v in pending:
             if not text:
                 raise RuntimeError("no transcript (and direct video URL failed)")
             out = gemini_extract_transcript(text)
-        path.write_text(json.dumps({**v, **out, "approved": True}, ensure_ascii=False, indent=2))
+        if not isinstance(out.get("lists"), list):
+            raise RuntimeError("Gemini response is missing a lists array")
+        curated, rejected = curate_lists(out["lists"])
+        if rejected:
+            print(f"curation {v['id']}: withheld {rejected} incomplete, untyped, or unattributed list(s)")
+        path.write_text(json.dumps({**v, "lists": curated, "approved": True}, ensure_ascii=False, indent=2))
         failed.discard(v["id"])
         save_failed()
         print("ok", v["title"])
