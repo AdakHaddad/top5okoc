@@ -25,12 +25,18 @@ const compilationCounts = new Map([
   ["top_5", 5],
   ["honorable_mention", null],
 ]);
+const unknownSpeakerLabels = new Set([
+  "unknown", "unknown speaker", "speaker unknown", "not identified",
+  "unidentified", "anonymous", "n/a", "na", "none", "null",
+  "tidak diketahui", "tidak dikenal",
+]);
 
 function curateList(list) {
   if (!list || typeof list !== "object" || !compilationCounts.has(list.compilation_type)) return null;
   if (typeof list.topic !== "string" || !list.topic.trim() || !Array.isArray(list.items)) return null;
   if (typeof list.speaker !== "string" || !list.speaker.trim()) return null;
   const speakerName = normalize(list.speaker);
+  if (unknownSpeakerLabels.has(speakerName)) return null;
   const speaker = speakerAliases.get(speakerName) || list.speaker.trim().split(/\s+/).join(" ");
   const expected = compilationCounts.get(list.compilation_type);
   if (expected !== null && list.items.length !== expected) return null;

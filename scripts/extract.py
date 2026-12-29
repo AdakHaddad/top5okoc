@@ -29,12 +29,19 @@ SPEAKER_ALIASES = {
 }
 
 COMPILATION_TYPES = {"top_3", "top_5", "honorable_mention"}
+UNKNOWN_SPEAKER_LABELS = {
+    "unknown", "unknown speaker", "speaker unknown", "not identified",
+    "unidentified", "anonymous", "n/a", "na", "none", "null",
+    "tidak diketahui", "tidak dikenal",
+}
 CURATION_VERSION = 2
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
         return None
     name = " ".join(value.split())
+    if name.casefold() in UNKNOWN_SPEAKER_LABELS:
+        return None
     return SPEAKER_ALIASES.get(name.casefold(), name)
 
 def curate_lists(raw_lists):
