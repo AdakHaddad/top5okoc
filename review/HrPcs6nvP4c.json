@@ -1,0 +1,31 @@
+{
+  "id": "HrPcs6nvP4c",
+  "title": "NONTON COLDPLAY DI MELBOURNE #KemVlog",
+  "published_at": "2016-12-19T15:19:35Z",
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "tempat terbaik di melbourne untuk nyari sepatu",
+      "speaker": "unknown",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Foot Locker",
+          "timestamp_s": 1024
+        },
+        {
+          "rank": 2,
+          "name": "Sneaker Boy",
+          "timestamp_s": 1033
+        },
+        {
+          "rank": 3,
+          "name": "Culture Kings",
+          "timestamp_s": 1051
+        }
+      ]
+    }
+  ],
+  "curation_version": 2,
+  "approved": true
+}

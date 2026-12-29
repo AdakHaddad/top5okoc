@@ -1,0 +1,31 @@
+{
+  "id": "f4izmUG3Hfc",
+  "title": "KEMAL PALEVI \"73-9\" VS JOVIAL DA LOPEZ \"72-10\" #KemTalks",
+  "published_at": "2016-11-15T18:33:08Z",
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "basketball challenge contests",
+      "speaker": "Kemal Palevi",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Free Throw Contest",
+          "timestamp_s": 206
+        },
+        {
+          "rank": 2,
+          "name": "3 Point Contest",
+          "timestamp_s": 210
+        },
+        {
+          "rank": 3,
+          "name": "1 on 1",
+          "timestamp_s": 213
+        }
+      ]
+    }
+  ],
+  "curation_version": 2,
+  "approved": true
+}
