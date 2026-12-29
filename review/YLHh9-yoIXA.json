@@ -2,40 +2,7 @@
   "id": "YLHh9-yoIXA",
   "title": "Akhirnya Ada Ustad Beneran Nih Acara #Part1 #podcastokoc",
   "published_at": "2026-03-15T13:45:37Z",
-  "lists": [
-    {
-      "topic": "kisah Nabi favorit",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": null,
-          "name": "Nabi Ibrahim",
-          "timestamp_s": 2038
-        }
-      ]
-    },
-    {
-      "topic": "kisah Nabi favorit",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": null,
-          "name": "Nabi Nuh",
-          "timestamp_s": 2644
-        }
-      ]
-    },
-    {
-      "topic": "kisah Nabi favorit",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": null,
-          "name": "Nabi Ibrahim",
-          "timestamp_s": 3255
-        }
-      ]
-    }
-  ],
+  "lists": [],
+  "curation_version": 2,
   "approved": true
 }

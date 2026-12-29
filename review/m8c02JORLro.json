@@ -4,114 +4,168 @@
   "published_at": "2026-04-17T11:41:16Z",
   "lists": [
     {
-      "topic": "Olahraga di Italia selain sepakbola",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 2,
-          "name": "F1",
-          "timestamp_s": 155
-        }
-      ]
-    },
-    {
-      "topic": "Olahraga populer di Italia",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 2,
-          "name": "F1",
-          "timestamp_s": 194
-        }
-      ]
-    },
-    {
-      "topic": "artis",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Meryl Streep",
-          "timestamp_s": 5625
-        },
-        {
-          "rank": 2,
-          "name": "Bill Murray",
-          "timestamp_s": 5803
-        },
-        {
-          "rank": 3,
-          "name": "Sophia Loren",
-          "timestamp_s": 6013
-        }
-      ]
-    },
-    {
-      "topic": "serial TV",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 6023
-        },
-        {
-          "rank": 2,
-          "name": "Modern Family",
-          "timestamp_s": 6030
-        },
-        {
-          "rank": 3,
-          "name": "Friends",
-          "timestamp_s": 6050
-        }
-      ]
-    },
-    {
+      "compilation_type": "top_3",
       "topic": "film",
-      "speaker": null,
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 7523
+          "name": "The Godfather Part 1 and 2",
+          "timestamp_s": 4522
+        },
+        {
+          "rank": 2,
+          "name": "In the Mood for Love",
+          "timestamp_s": 4537
         },
         {
           "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 7528
+          "name": "Rocky 1 2 3 4",
+          "timestamp_s": 4545
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 8023
+          "name": "Succession",
+          "timestamp_s": 5013
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 8030
+          "timestamp_s": 5028
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 8049
+          "timestamp_s": 5035
         }
       ]
     },
     {
-      "topic": "artis",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "aktor",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Frances McDormand",
+          "timestamp_s": 6352
+        },
+        {
+          "rank": 2,
+          "name": "Meryl Streep",
+          "timestamp_s": 6358
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 6379
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
           "name": "Lupita Nyong'o",
-          "timestamp_s": 8519
+          "timestamp_s": 7517
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 7524
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 7527
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 7543
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 7545
+        },
+        {
+          "rank": 3,
+          "name": "Zoe Saldana",
+          "timestamp_s": 7552
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 7878
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 7880
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 7882
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 8426
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 8427
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 8428
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 8517
         },
         {
           "rank": 2,
@@ -126,390 +180,1436 @@
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 10523
+          "name": "Zoe Saldana",
+          "timestamp_s": 8532
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 8538
         },
         {
           "rank": 3,
-          "name": "The Godfather part 3",
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 8543
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 9111
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 9113
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 9114
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 10222
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 10224
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 10226
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 10517
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 10524
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
           "timestamp_s": 10528
         }
       ]
     },
     {
-      "topic": "artis",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 10532
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 10538
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 10543
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 12220
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 12221
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 12223
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 13336
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 13338
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 13340
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
           "name": "Lupita Nyong'o",
-          "timestamp_s": 11519
+          "timestamp_s": 13516
         },
         {
           "rank": 2,
           "name": "Emilia Clarke",
-          "timestamp_s": 11524
+          "timestamp_s": 13524
         },
         {
           "rank": 3,
           "name": "Amanda Seyfried",
-          "timestamp_s": 11528
+          "timestamp_s": 13527
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 12023
+          "name": "Zoe Saldana",
+          "timestamp_s": 13532
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 13538
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 13543
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 15112
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 15114
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 15115
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 16223
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 12030
+          "timestamp_s": 16225
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 12049
+          "timestamp_s": 16227
         }
       ]
     },
     {
-      "topic": "artis",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 13602
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 16517
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 13609
+          "name": "Emilia Clarke",
+          "timestamp_s": 16524
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 13611
+          "name": "Amanda Seyfried",
+          "timestamp_s": 16527
         }
       ]
     },
     {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 16532
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 16538
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 16543
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
       "topic": "film",
-      "speaker": null,
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 15523
-        },
-        {
-          "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 15528
-        }
-      ]
-    },
-    {
-      "topic": "artis",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 18602
+          "name": "The Godfather",
+          "timestamp_s": 17812
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 18609
+          "name": "Scarface",
+          "timestamp_s": 17814
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 18611
+          "name": "Bill Murray",
+          "timestamp_s": 17815
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 20023
+          "name": "Succession",
+          "timestamp_s": 18923
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 20030
+          "timestamp_s": 18925
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 20049
+          "timestamp_s": 18927
         }
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 22523
-        },
-        {
-          "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 22528
-        }
-      ]
-    },
-    {
-      "topic": "artis",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 25602
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 19217
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 25609
+          "name": "Emilia Clarke",
+          "timestamp_s": 19224
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 25611
+          "name": "Amanda Seyfried",
+          "timestamp_s": 19228
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
+          "name": "Zoe Saldana",
+          "timestamp_s": 19232
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 19238
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 19243
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 20512
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 20514
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 20515
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 21623
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 21625
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 21627
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 21917
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 21924
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 21928
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 21932
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 21938
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 21943
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 23212
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 23214
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 23215
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 24323
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 24325
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 24327
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 24617
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 24624
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 24628
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 24632
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 24638
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 24643
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 25912
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 25914
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 25915
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
           "timestamp_s": 27023
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 27030
+          "timestamp_s": 27025
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 27049
+          "timestamp_s": 27027
         }
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 29523
-        },
-        {
-          "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 29528
-        }
-      ]
-    },
-    {
-      "topic": "artis",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 32602
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 27317
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 32609
+          "name": "Emilia Clarke",
+          "timestamp_s": 27324
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 32611
+          "name": "Amanda Seyfried",
+          "timestamp_s": 27328
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 34023
+          "name": "Zoe Saldana",
+          "timestamp_s": 27332
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 27338
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 27343
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 28612
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 28614
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 28615
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 29723
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 34030
+          "timestamp_s": 29725
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 34049
+          "timestamp_s": 29727
         }
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 36523
-        },
-        {
-          "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 36528
-        }
-      ]
-    },
-    {
-      "topic": "artis",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 39602
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 30017
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 39609
+          "name": "Emilia Clarke",
+          "timestamp_s": 30024
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 39611
+          "name": "Amanda Seyfried",
+          "timestamp_s": 30028
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 41023
+          "name": "Zoe Saldana",
+          "timestamp_s": 30032
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 30038
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 30043
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 31312
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 31314
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 31315
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 32423
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 41030
+          "timestamp_s": 32425
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 41049
+          "timestamp_s": 32427
         }
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 43523
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 32717
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 32724
         },
         {
           "rank": 3,
-          "name": "The Godfather part 3",
+          "name": "Amanda Seyfried",
+          "timestamp_s": 32728
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 32732
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 32738
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 32743
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 34012
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 34014
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 34015
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 35123
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 35125
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 35127
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 35417
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 35424
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 35428
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 35432
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 35438
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 35443
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 36712
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 36714
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 36715
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 37823
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 37825
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 37827
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 38117
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 38124
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 38128
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 38132
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 38138
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 38143
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 39412
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 39414
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 39415
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 40523
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 40525
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 40527
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 40817
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 40824
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 40828
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 40832
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 40838
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 40843
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 42112
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 42114
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 42115
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 43223
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 43225
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 43227
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 43517
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 43524
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
           "timestamp_s": 43528
         }
       ]
     },
     {
-      "topic": "artis",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
-          "name": "Monica Bellucci",
-          "timestamp_s": 46602
+          "name": "Zoe Saldana",
+          "timestamp_s": 43532
         },
         {
           "rank": 2,
-          "name": "Meryl Streep",
-          "timestamp_s": 46609
+          "name": "Mila Kunis",
+          "timestamp_s": 43538
         },
         {
           "rank": 3,
-          "name": "Uma Thurman",
-          "timestamp_s": 46611
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 43543
         }
       ]
     },
     {
-      "topic": "serial TV",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Sopranos",
-          "timestamp_s": 48023
+          "name": "The Godfather",
+          "timestamp_s": 44812
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 44814
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 44815
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 45923
         },
         {
           "rank": 2,
           "name": "Modern Family",
-          "timestamp_s": 48030
+          "timestamp_s": 45925
         },
         {
           "rank": 3,
           "name": "Friends",
-          "timestamp_s": 48049
+          "timestamp_s": 45927
         }
       ]
     },
     {
-      "topic": "film",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
       "items": [
         {
           "rank": 1,
-          "name": "The Godfather part 1 and 2",
-          "timestamp_s": 50523
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 46217
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 46224
         },
         {
           "rank": 3,
-          "name": "The Godfather part 3",
-          "timestamp_s": 50528
+          "name": "Amanda Seyfried",
+          "timestamp_s": 46228
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 46232
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 46238
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 46243
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 47512
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 47514
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 47515
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 48623
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 48625
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 48627
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 48917
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 48924
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 48928
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 48932
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 48938
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 48943
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "film",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "The Godfather",
+          "timestamp_s": 50212
+        },
+        {
+          "rank": 2,
+          "name": "Scarface",
+          "timestamp_s": 50214
+        },
+        {
+          "rank": 3,
+          "name": "Bill Murray",
+          "timestamp_s": 50215
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "seri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Succession",
+          "timestamp_s": 51323
+        },
+        {
+          "rank": 2,
+          "name": "Modern Family",
+          "timestamp_s": 51325
+        },
+        {
+          "rank": 3,
+          "name": "Friends",
+          "timestamp_s": 51327
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oza Rangkuti",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Lupita Nyong'o",
+          "timestamp_s": 51617
+        },
+        {
+          "rank": 2,
+          "name": "Emilia Clarke",
+          "timestamp_s": 51624
+        },
+        {
+          "rank": 3,
+          "name": "Amanda Seyfried",
+          "timestamp_s": 51628
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "artis luar negeri",
+      "speaker": "Oslo Ibrahim",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Zoe Saldana",
+          "timestamp_s": 51632
+        },
+        {
+          "rank": 2,
+          "name": "Mila Kunis",
+          "timestamp_s": 51638
+        },
+        {
+          "rank": 3,
+          "name": "Anya Taylor-Joy",
+          "timestamp_s": 51643
         }
       ]
     }
   ],
+  "curation_version": 2,
   "approved": true
 }

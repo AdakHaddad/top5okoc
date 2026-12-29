@@ -4,82 +4,8 @@
   "published_at": "2026-03-14T13:59:22Z",
   "lists": [
     {
-      "topic": "nabi yang ingin ditemui",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Nabi Adam",
-          "timestamp_s": 337
-        },
-        {
-          "rank": 2,
-          "name": "Nabi Nuh",
-          "timestamp_s": 615
-        },
-        {
-          "rank": 3,
-          "name": "Nabi Isa",
-          "timestamp_s": 752
-        }
-      ]
-    },
-    {
-      "topic": "aktor atau komika luar yang ingin ditemui selain Jim Carrey",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Adam Sandler",
-          "timestamp_s": 1843
-        }
-      ]
-    },
-    {
-      "topic": "film Adam Sandler favorit",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "The Longest Yard",
-          "timestamp_s": 1929
-        },
-        {
-          "rank": 2,
-          "name": "Just Go with It",
-          "timestamp_s": 1939
-        }
-      ]
-    },
-    {
-      "topic": "film Leonardo DiCaprio favorit",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Catch Me If You Can",
-          "timestamp_s": 2306
-        },
-        {
-          "rank": 2,
-          "name": "Romeo + Juliet",
-          "timestamp_s": 2315
-        }
-      ]
-    },
-    {
-      "topic": "musisi atau rapper favorit",
-      "speaker": "Oza Rangkuti",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Eminem",
-          "timestamp_s": 1216
-        }
-      ]
-    },
-    {
-      "topic": "film Jim Carrey favorit",
+      "compilation_type": "top_3",
+      "topic": "film-film favorit Jim Carrey",
       "speaker": "Oza Rangkuti",
       "items": [
         {
@@ -91,36 +17,59 @@
           "rank": 2,
           "name": "Yes Man",
           "timestamp_s": 1621
+        },
+        {
+          "rank": 3,
+          "name": "The Truman Show",
+          "timestamp_s": 1639
         }
       ]
     },
     {
-      "topic": "film Jim Carrey favorit menurut Oza",
-      "speaker": "Oza Rangkuti",
+      "compilation_type": "top_3",
+      "topic": "film-film favorit Adam Sandler",
+      "speaker": "Kemal Palevi",
       "items": [
         {
           "rank": 1,
-          "name": "Liar Liar",
-          "timestamp_s": 1732
+          "name": "The Longest Yard",
+          "timestamp_s": 1937
         },
         {
           "rank": 2,
-          "name": "The Mask",
-          "timestamp_s": 1747
+          "name": "Just Go with It",
+          "timestamp_s": 1939
+        },
+        {
+          "rank": 3,
+          "name": "50 First Dates",
+          "timestamp_s": 1949
         }
       ]
     },
     {
-      "topic": "musisi favorit",
-      "speaker": "Oslo Ibrahim",
+      "compilation_type": "top_3",
+      "topic": "film-film favorit Leonardo DiCaprio",
+      "speaker": "Kemal Palevi",
       "items": [
         {
           "rank": 1,
-          "name": "John Mayer",
-          "timestamp_s": 1198
+          "name": "Catch Me If You Can",
+          "timestamp_s": 2307
+        },
+        {
+          "rank": 2,
+          "name": "Romeo + Juliet",
+          "timestamp_s": 2315
+        },
+        {
+          "rank": 3,
+          "name": "The Wolf of Wall Street",
+          "timestamp_s": 2322
         }
       ]
     }
   ],
+  "curation_version": 2,
   "approved": true
 }

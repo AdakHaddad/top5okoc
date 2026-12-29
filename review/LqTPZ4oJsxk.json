@@ -5,23 +5,23 @@
   "lists": [
     {
       "compilation_type": "top_3",
-      "topic": "Big 3 Anime",
-      "speaker": "Unknown Speaker",
+      "topic": "Big 3 anime",
+      "speaker": "guest",
       "items": [
         {
           "rank": 1,
           "name": "Naruto",
-          "timestamp_s": 0
+          "timestamp_s": 1
         },
         {
           "rank": 2,
           "name": "One Piece",
-          "timestamp_s": 0
+          "timestamp_s": 1
         },
         {
           "rank": 3,
           "name": "Bleach",
-          "timestamp_s": 0
+          "timestamp_s": 1
         }
       ]
     }

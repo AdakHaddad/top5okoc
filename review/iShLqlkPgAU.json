@@ -4,18 +4,19 @@
   "published_at": "2026-04-24T09:19:21Z",
   "lists": [
     {
-      "topic": "Sci-Fi movies",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "film sci-fi",
+      "speaker": "Oslo Ibrahim",
       "items": [
         {
           "rank": 1,
           "name": "Back to the Future",
-          "timestamp_s": 340
+          "timestamp_s": 521
         },
         {
           "rank": 2,
           "name": "Ready Player One",
-          "timestamp_s": 444
+          "timestamp_s": 524
         },
         {
           "rank": 3,
@@ -25,32 +26,28 @@
       ]
     },
     {
-      "topic": "Star Wars movies",
-      "speaker": null,
+      "compilation_type": "top_3",
+      "topic": "film sci-fi",
+      "speaker": "Kemal Palevi",
       "items": [
         {
           "rank": 1,
-          "name": "Star Wars Universe",
-          "timestamp_s": 838
-        }
-      ]
-    },
-    {
-      "topic": "Sci-Fi movies",
-      "speaker": null,
-      "items": [
-        {
-          "rank": 1,
-          "name": "Back to the Future",
-          "timestamp_s": 841
+          "name": "Star Wars",
+          "timestamp_s": 836
         },
         {
           "rank": 2,
           "name": "Ready Player One",
-          "timestamp_s": 898
+          "timestamp_s": 844
+        },
+        {
+          "rank": 3,
+          "name": "Back to the Future",
+          "timestamp_s": 930
         }
       ]
     }
   ],
+  "curation_version": 2,
   "approved": true
 }

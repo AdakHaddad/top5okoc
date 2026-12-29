@@ -1,0 +1,85 @@
+{
+  "id": "3hYy9jFmWl8",
+  "title": "Bintang tamu OKOC terganteng (Bryan Domani)",
+  "published_at": "2026-12-08T03:00:23Z",
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "sambal",
+      "speaker": "Brian Domani",
+      "items": [
+        {
+          "rank": 1,
+          "name": "sambal ayam ungkep",
+          "timestamp_s": 1742
+        },
+        {
+          "rank": 2,
+          "name": "sambal terasi",
+          "timestamp_s": 1797
+        },
+        {
+          "rank": 3,
+          "name": "sambal pecel",
+          "timestamp_s": 1804
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_3",
+      "topic": "karakter film",
+      "speaker": "Brian Domani",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Frank",
+          "timestamp_s": 6511
+        },
+        {
+          "rank": 2,
+          "name": "Gollum",
+          "timestamp_s": 6500
+        },
+        {
+          "rank": 3,
+          "name": "Gustavo Fring",
+          "timestamp_s": 6507
+        }
+      ]
+    },
+    {
+      "compilation_type": "top_5",
+      "topic": "karakter film",
+      "speaker": "Brian Domani",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Walter White",
+          "timestamp_s": 4018
+        },
+        {
+          "rank": 2,
+          "name": "Harvey Specter",
+          "timestamp_s": 5533
+        },
+        {
+          "rank": 3,
+          "name": "Hannibal Lecter",
+          "timestamp_s": 5110
+        },
+        {
+          "rank": 4,
+          "name": "Librero",
+          "timestamp_s": 4850
+        },
+        {
+          "rank": 5,
+          "name": "Ern Jeger",
+          "timestamp_s": 4738
+        }
+      ]
+    }
+  ],
+  "curation_version": 2,
+  "approved": true
+}
