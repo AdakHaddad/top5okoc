@@ -8,8 +8,8 @@
      - TITLE_FILTER (regex on video titles, default `okoc`)
      - SCAN_THUMBNAILS (set `true` to also Gemini-scan the thumbnail when the title doesn't match; adds one Gemini call per candidate video)
      - MAX_THUMB_SCANS (max new thumbnail Gemini scans per run, default `60`)
-3. Actions > okoc > Run workflow with "list_only" ticked. Check the log for matched, extracted, pending, and failed videos.
-4. For backfill, run it unticked with a batch size up to 30. Keep the title regex as `okoc`, or use `.*` to scan every upload from both configured channels. Enable thumbnail scanning to find OKOC episodes whose titles omit OKOC; raise the thumbnail scan cap and repeat dispatches until pending reaches zero.
+3. Actions > okoc > Run workflow with "list_only" ticked to inspect the catalog. The log reports matched, extracted, pending, and failed videos.
+4. The default title regex is `.*`, which scans every upload from both configured channels. Leave "list_only" unticked to extract. The scheduled workflow processes 20 unfinished uploads every six hours, oldest first, then retries failures after untouched uploads. You can also dispatch batches of 30 manually. Thumbnail scanning is unnecessary with `.*`.
 5. Newly extracted files are approved automatically and loaded into Turso after extraction. To keep a file out of the dashboard, change its `approved` field to `false` before the loader runs.
 
 ## Dataset rules
@@ -20,7 +20,7 @@ Legacy review files without the current curation version, a compilation type, a 
 
 Speaker attribution uses a participant roster for each video. Add reviewed participant IDs and names to `speaker-rosters.json` when an episode needs correction. Other episodes require an introduction or direct address with a timestamp. Each list references a participant ID, and lists with an unresolved speaker are withheld. The Sukraj episode has a reviewed roster for Sukraj, Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi.
 
-After that it runs daily with a default cap of 20 and only processes new matching episodes once the backfill is complete.
+The catalog retains scanned uploads even when they contain no qualifying lists. Each record includes the episode classification and all identified participants. The dashboard shows podcast and unclassified videos by default, with an option to include other uploads. Existing reviews are reprocessed under the current curation version.
 
 To create the cookie secret, export YouTube cookies in Netscape format and base64-encode the file locally (for example, `base64 -w 0 cookies.txt` on Linux). Add the resulting string as the GitHub Actions secret `YOUTUBE_COOKIES_B64`; never commit the cookies file. Cookies expire, so export and update the secret again if YouTube later rejects it. Without this secret, the scraper still tries public timedtext captions and then unauthenticated `yt-dlp`.
 

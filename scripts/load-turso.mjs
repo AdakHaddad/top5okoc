@@ -103,11 +103,14 @@ for (const file of files) {
   }
   const speakers = videoSpeakers(video);
   const lists = video.lists.map((list) => curateList(list, video, speakers)).filter(Boolean);
-  const guests = [...new Set([...speakers.values()].filter((name) => !knownHosts.has(name)))];
-  if (lists.length) videos.push({ ...video, lists, guests });
+  const participants = [...new Set([...speakers.values(), ...lists.map((list) => list.speaker)])];
+  const guests = participants.filter((name) => !knownHosts.has(name));
+  const episodeType = ["podcast", "other", "uncertain"].includes(video.episode_type)
+    ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
+  videos.push({ ...video, lists, guests, participants, episodeType });
 }
 
-if (videos.length === 0) {
+if (!videos.some((video) => video.lists.length)) {
   throw new Error("No approved review files found; refusing to clear the database.");
 }
 
@@ -121,7 +124,9 @@ const statements = [
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
       published_at TEXT,
-      guests_json TEXT NOT NULL DEFAULT '[]'
+      guests_json TEXT NOT NULL DEFAULT '[]',
+      speakers_json TEXT NOT NULL DEFAULT '[]',
+      episode_type TEXT NOT NULL DEFAULT 'uncertain'
     )`,
   },
   {
@@ -153,8 +158,9 @@ let listCount = 0;
 let itemCount = 0;
 for (const video of videos) {
   statements.push({
-    sql: "INSERT INTO videos (id, title, published_at, guests_json) VALUES (?, ?, ?, ?)",
-    args: [video.id, video.title, video.published_at ?? null, JSON.stringify(video.guests)],
+    sql: "INSERT INTO videos (id, title, published_at, guests_json, speakers_json, episode_type) VALUES (?, ?, ?, ?, ?, ?)",
+    args: [video.id, video.title, video.published_at ?? null, JSON.stringify(video.guests),
+      JSON.stringify(video.participants), video.episodeType],
   });
   video.lists.forEach((list, listIndex) => {
     const listId = `${video.id}:${listIndex}`;
@@ -187,6 +193,12 @@ try {
   const videoColumns = await db.execute("PRAGMA table_info(videos)");
   if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "guests_json")) {
     await db.execute("ALTER TABLE videos ADD COLUMN guests_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "speakers_json")) {
+    await db.execute("ALTER TABLE videos ADD COLUMN speakers_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "episode_type")) {
+    await db.execute("ALTER TABLE videos ADD COLUMN episode_type TEXT NOT NULL DEFAULT 'uncertain'");
   }
   const columns = await db.execute("PRAGMA table_info(lists)");
   if (columns.rows.length && !columns.rows.some((column) => column.name === "compilation_type")) {

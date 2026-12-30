@@ -1,10 +1,10 @@
 name: okoc
 on:
-  schedule: [{ cron: "0 2 * * *" }]   # Daily 09:00 WIB while backfilling
+  schedule: [{ cron: "0 */6 * * *" }]
   workflow_dispatch:
     inputs:
       list_only: { description: "Only list matching titles", type: boolean, default: false }
-      title_filter: { description: "Title regex; use .* to scan every upload", type: string, default: "okoc" }
+      title_filter: { description: "Title regex; .* scans every upload", type: string, default: ".*" }
       max_new_videos: { description: "Oldest unfinished episodes to process", type: number, default: 30 }
       scan_thumbnails: { description: "Check thumbnails when the title misses OKOC", type: boolean, default: false }
       max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
@@ -25,13 +25,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
-          TITLE_FILTER: ${{ inputs.title_filter || vars.TITLE_FILTER || 'okoc' }}
+          TITLE_FILTER: ${{ inputs.title_filter || '.*' }}
           LIST_ONLY: ${{ inputs.list_only }}
           SCAN_THUMBNAILS: ${{ github.event_name == 'workflow_dispatch' && (inputs.scan_thumbnails && 'true' || 'false') || vars.SCAN_THUMBNAILS || 'false' }}
           MAX_THUMB_SCANS: ${{ inputs.max_thumb_scans || vars.MAX_THUMB_SCANS || '60' }}
           MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '20' }}
-          RETRY_FAILED: ${{ inputs.retry_failed }}
-      - run: |
+          RETRY_FAILED: ${{ github.event_name == 'schedule' || inputs.retry_failed }}
+      - if: always() && (github.event_name != 'workflow_dispatch' || !inputs.list_only)
+        run: |
           git config user.name okoc-bot
           git config user.email actions@users.noreply.github.com
           git add review

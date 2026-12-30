@@ -3,7 +3,7 @@ import base64, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.r
 
 YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
 CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
-FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or "okoc", re.I)
+FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or ".*", re.I)
 LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
 SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
 YOUTUBE_COOKIES_B64 = os.environ.get("YOUTUBE_COOKIES_B64", "")
@@ -16,11 +16,11 @@ FAILED_PATH = OUT / ".failed_videos.json"
 
 PROMPT = """Extract only explicit ranked-list compilations from this podcast video. Keep a compilation only when the speaker clearly frames it as a Top 3, Top 5, or Honorable Mention list. Exclude ordinary conversation, loose recommendations, incomplete lists, and topics that are not explicitly presented as one of those formats.
 
-Return JSON as {"speakers":[{"id":str,"name":str,"basis":"introduced"|"addressed","timestamp_s":int}],"lists":[{"compilation_type":"top_3"|"top_5"|"honorable_mention","topic":str,"speaker_id":str,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}.
+Return JSON as {"episode_type":"podcast"|"other"|"uncertain","speakers":[{"id":str,"name":str,"basis":"introduced"|"addressed","timestamp_s":int}],"lists":[{"compilation_type":"top_3"|"top_5"|"honorable_mention","topic":str,"speaker_id":str,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}.
 
-First identify the participants by names explicitly introduced or addressed in the episode, and record the timestamp of that evidence. Use one ID per person. Known hosts are Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi. Guests can be included when explicitly named. Never invent a name or turn a similar sounding name into a new person. A title alone cannot identify who gave a list. For each list use the ID of the person actually giving that list, based on the conversation. Omit the list if the speaker or turn is unclear. Do not guess from the topic.
+Classify whether this is an OKOC podcast episode, other content, or uncertain. Independently of the lists, identify ALL participating speakers, including guests and hosts who give no list. Use names explicitly introduced or addressed in the episode and record the timestamp of that evidence. Exclude people merely discussed. Use one ID per person. Known hosts are Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi. Never invent a name or turn a similar sounding name into a new person. A title alone cannot identify who gave a list. For each list use the ID of the person actually giving that list, based on the conversation. Omit the list if the speaker or turn is unclear. Do not guess from the topic.
 
-For top_3 include exactly 3 distinct items ranked 1, 2, 3. For top_5 include exactly 5 distinct items ranked 1 through 5. For honorable_mention include only items explicitly called honorable mentions, with rank null. Keep honorable mentions separate from ranked lists. Timestamps are seconds from the start. If there are no qualifying compilations, return {"speakers":[],"lists":[]}."""
+For top_3 include exactly 3 distinct items ranked 1, 2, 3. For top_5 include exactly 5 distinct items ranked 1 through 5. For honorable_mention include only items explicitly called honorable mentions, with rank null. Keep honorable mentions separate from ranked lists. Timestamps are seconds from the start. If there are no qualifying compilations, return an empty lists array and still report the episode type and all identified participants."""
 
 ROSTER_CONFIG = json.loads(pathlib.Path("speaker-rosters.json").read_text())
 SPEAKER_ALIASES = ROSTER_CONFIG["aliases"]
@@ -31,7 +31,7 @@ UNKNOWN_SPEAKER_LABELS = {
     "unidentified", "anonymous", "n/a", "na", "none", "null",
     "tidak diketahui", "tidak dikenal", "riza rangkuti",
 }
-CURATION_VERSION = 3
+CURATION_VERSION = 4
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
@@ -140,6 +140,7 @@ def is_curated_record(path):
         return (
             record.get("approved") is True
             and record.get("curation_version") == CURATION_VERSION
+            and record.get("episode_type") in {"podcast", "other", "uncertain"}
             and rejected == 0
             and len(curated) == len(record.get("lists", []))
         )
@@ -403,8 +404,11 @@ existing = {v["id"] for v in matched if is_curated_record(OUT / f"{v['id']}.json
 pending = [
     v for v in matched
     if v["id"] not in existing
-    and (RETRY_FAILED or v["id"] not in failed or (OUT / f"{v['id']}.json").exists())
+    and (RETRY_FAILED or v["id"] not in failed)
 ]
+# Finish untouched uploads before retrying failures, so persistent failures
+# cannot block the rest of the historical backfill.
+pending.sort(key=lambda video: video["id"] in failed)
 print(f"matched {len(matched)} videos; extracted {len(existing)}; pending {len(pending)}; previously failed {len(failed)}")
 
 if LIST_ONLY:
@@ -438,12 +442,18 @@ for v in pending:
             out = gemini_extract_transcript(text, v["id"])
         if not isinstance(out.get("lists"), list):
             raise RuntimeError("Gemini response is missing a lists array")
+        episode_type = out.get("episode_type")
+        if episode_type not in {"podcast", "other", "uncertain"}:
+            raise RuntimeError("Gemini response is missing a valid episode type")
+        if v["id"] in ROSTER_CONFIG["videos"]:
+            episode_type = "podcast"
         roster = speaker_roster(v["id"], out.get("speakers"))
         curated, rejected = curate_lists(out["lists"], roster)
         if rejected:
             print(f"curation {v['id']}: withheld {rejected} incomplete, untyped, or unattributed list(s)")
         path.write_text(json.dumps({
             **v,
+            "episode_type": episode_type,
             "speakers": roster,
             "lists": curated,
             "curation_version": CURATION_VERSION,
