@@ -2,7 +2,27 @@
   "id": "CIChSW0CS0k",
   "title": "KEMAL SAMPAI DETIK INI BELUM MENEMUKAN ENAKNYA NASTAR DIMANA #podcastokoc",
   "published_at": "2026-03-25T09:40:04Z",
+  "speakers": [
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 1
+    },
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 4
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

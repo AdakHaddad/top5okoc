@@ -2,74 +2,27 @@
   "id": "6GAfwqZgUis",
   "title": "Pengen Ketemu Nabi #podcastokoc",
   "published_at": "2026-03-14T13:59:22Z",
-  "lists": [
+  "speakers": [
     {
-      "compilation_type": "top_3",
-      "topic": "film-film favorit Jim Carrey",
-      "speaker": "Oza Rangkuti",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Bruce Almighty",
-          "timestamp_s": 1612
-        },
-        {
-          "rank": 2,
-          "name": "Yes Man",
-          "timestamp_s": 1621
-        },
-        {
-          "rank": 3,
-          "name": "The Truman Show",
-          "timestamp_s": 1639
-        }
-      ]
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 29
     },
     {
-      "compilation_type": "top_3",
-      "topic": "film-film favorit Adam Sandler",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "The Longest Yard",
-          "timestamp_s": 1937
-        },
-        {
-          "rank": 2,
-          "name": "Just Go with It",
-          "timestamp_s": 1939
-        },
-        {
-          "rank": 3,
-          "name": "50 First Dates",
-          "timestamp_s": 1949
-        }
-      ]
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 31
     },
     {
-      "compilation_type": "top_3",
-      "topic": "film-film favorit Leonardo DiCaprio",
-      "speaker": "Kemal Palevi",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Catch Me If You Can",
-          "timestamp_s": 2307
-        },
-        {
-          "rank": 2,
-          "name": "Romeo + Juliet",
-          "timestamp_s": 2315
-        },
-        {
-          "rank": 3,
-          "name": "The Wolf of Wall Street",
-          "timestamp_s": 2322
-        }
-      ]
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 35
     }
   ],
-  "curation_version": 2,
+  "lists": [],
+  "curation_version": 3,
   "approved": true
 }

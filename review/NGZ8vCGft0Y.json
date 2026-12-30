@@ -2,7 +2,27 @@
   "id": "NGZ8vCGft0Y",
   "title": "Gokil Podcast UMKM Kedatangan Musisi Legend 🙇🏻🙇🏻🙇🏻 #podcastokoc",
   "published_at": "2026-04-06T11:49:05Z",
+  "speakers": [
+    {
+      "id": "speaker_0",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 34
+    },
+    {
+      "id": "speaker_1",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 36
+    },
+    {
+      "id": "speaker_2",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 40
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

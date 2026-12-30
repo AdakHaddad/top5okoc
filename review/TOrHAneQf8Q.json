@@ -2,7 +2,21 @@
   "id": "TOrHAneQf8Q",
   "title": "Kenapa yang diTabok Justin Bieber Kemal Palevi Bukan P Diddy? #podcastokoc",
   "published_at": "2026-03-19T16:12:55Z",
+  "speakers": [
+    {
+      "id": "1",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 42
+    },
+    {
+      "id": "2",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 47
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

@@ -2,40 +2,27 @@
   "id": "e2RlqyfHrAY",
   "title": "Kami Dapat Pelajaran Berharga Dari Ryu Kintaro Umur 11 Tahun #podcastokoc",
   "published_at": "2026-03-31T11:40:38Z",
-  "lists": [
+  "speakers": [
     {
-      "compilation_type": "top_5",
-      "topic": "bintang tamu finansial di podcast Riu",
-      "speaker": "Riu Kintaro",
-      "items": [
-        {
-          "rank": 1,
-          "name": "ko Julio Ekspor sama Civalen",
-          "timestamp_s": 141
-        },
-        {
-          "rank": 2,
-          "name": "ko Suli",
-          "timestamp_s": 144
-        },
-        {
-          "rank": 3,
-          "name": "ko Bevan",
-          "timestamp_s": 147
-        },
-        {
-          "rank": 4,
-          "name": "pak Oskar Dermawan",
-          "timestamp_s": 150
-        },
-        {
-          "rank": 5,
-          "name": "Elon Musk",
-          "timestamp_s": 154
-        }
-      ]
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 41
+    },
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 35
+    },
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 37
     }
   ],
-  "curation_version": 2,
+  "lists": [],
+  "curation_version": 3,
   "approved": true
 }

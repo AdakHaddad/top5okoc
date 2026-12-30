@@ -2,7 +2,27 @@
   "id": "0IentPdn0lY",
   "title": "Selamat Lebaran Para Pengikut Pemerintah 🙏🏼🙏🏼🙏🏼 #podcastokoc",
   "published_at": "2026-03-21T09:15:07Z",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 37
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 38
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 42
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

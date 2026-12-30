@@ -2,26 +2,47 @@
   "id": "iShLqlkPgAU",
   "title": "Film Sci-fi Terbaik & Ide Bisnis Buat Masa Depan! #podcastokoc",
   "published_at": "2026-04-24T09:19:21Z",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 36
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 37
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 42
+    }
+  ],
   "lists": [
     {
       "compilation_type": "top_3",
       "topic": "film sci-fi",
       "speaker": "Oslo Ibrahim",
+      "speaker_id": "speaker_2",
       "items": [
         {
           "rank": 1,
           "name": "Back to the Future",
-          "timestamp_s": 521
+          "timestamp_s": 340
         },
         {
           "rank": 2,
           "name": "Ready Player One",
-          "timestamp_s": 524
+          "timestamp_s": 444
         },
         {
           "rank": 3,
           "name": "Inception",
-          "timestamp_s": 526
+          "timestamp_s": 525
         }
       ]
     },
@@ -29,6 +50,7 @@
       "compilation_type": "top_3",
       "topic": "film sci-fi",
       "speaker": "Kemal Palevi",
+      "speaker_id": "speaker_3",
       "items": [
         {
           "rank": 1,
@@ -42,12 +64,12 @@
         },
         {
           "rank": 3,
-          "name": "Back to the Future",
-          "timestamp_s": 930
+          "name": "Inception",
+          "timestamp_s": 847
         }
       ]
     }
   ],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

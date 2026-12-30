@@ -2,7 +2,27 @@
   "id": "VBvu9llVLvw",
   "title": "Coki di Bulan Ramadan Emang Gacor #podcastokoc",
   "published_at": "2026-03-17T13:48:13Z",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 35
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 37
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 39
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

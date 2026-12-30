@@ -2,7 +2,27 @@
   "id": "MHamDwXqb6c",
   "title": "Malam Takbiran Masa Kini Tidak Seperti Malam Takbiran Zaman Dulu 😢 #podcastokoc",
   "published_at": "2026-03-20T12:40:40Z",
+  "speakers": [
+    {
+      "id": "speaker_0",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 33
+    },
+    {
+      "id": "speaker_1",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 35
+    },
+    {
+      "id": "speaker_2",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 39
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }
