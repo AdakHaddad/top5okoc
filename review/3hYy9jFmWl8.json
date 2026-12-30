@@ -2,84 +2,88 @@
   "id": "3hYy9jFmWl8",
   "title": "Bintang tamu OKOC terganteng (Bryan Domani)",
   "published_at": "2026-12-08T03:00:23Z",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 111
+    },
+    {
+      "id": "brian",
+      "name": "Brian Domani",
+      "basis": "introduced",
+      "timestamp_s": 121
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 105
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 107
+    }
+  ],
   "lists": [
     {
       "compilation_type": "top_3",
-      "topic": "sambal",
+      "topic": "makanan andalan (martabak telor)",
       "speaker": "Brian Domani",
+      "speaker_id": "brian",
       "items": [
         {
           "rank": 1,
-          "name": "sambal ayam ungkep",
-          "timestamp_s": 1742
+          "name": "Ayam ungkap kuningnya Mamaka",
+          "timestamp_s": 1744
         },
         {
           "rank": 2,
-          "name": "sambal terasi",
-          "timestamp_s": 1797
+          "name": "Sambal terasi pakai pete",
+          "timestamp_s": 1757
         },
         {
           "rank": 3,
-          "name": "sambal pecel",
-          "timestamp_s": 1804
+          "name": "Martabak telur",
+          "timestamp_s": 2022
         }
       ]
     },
     {
-      "compilation_type": "top_3",
+      "compilation_type": "honorable_mention",
       "topic": "karakter film",
-      "speaker": "Brian Domani",
+      "speaker": "Kemal Palevi",
+      "speaker_id": "kemal",
       "items": [
         {
-          "rank": 1,
-          "name": "Frank",
-          "timestamp_s": 6511
-        },
-        {
-          "rank": 2,
-          "name": "Gollum",
+          "rank": null,
+          "name": "Lord of the Rings",
           "timestamp_s": 6500
         },
         {
-          "rank": 3,
-          "name": "Gustavo Fring",
+          "rank": null,
+          "name": "Breaking Bad",
           "timestamp_s": 6507
         }
       ]
     },
     {
-      "compilation_type": "top_5",
+      "compilation_type": "honorable_mention",
       "topic": "karakter film",
       "speaker": "Brian Domani",
+      "speaker_id": "brian",
       "items": [
         {
-          "rank": 1,
-          "name": "Walter White",
-          "timestamp_s": 4018
-        },
-        {
-          "rank": 2,
-          "name": "Harvey Specter",
-          "timestamp_s": 5533
-        },
-        {
-          "rank": 3,
-          "name": "Hannibal Lecter",
-          "timestamp_s": 5110
-        },
-        {
-          "rank": 4,
-          "name": "Librero",
-          "timestamp_s": 4850
-        },
-        {
-          "rank": 5,
-          "name": "Ern Jeger",
-          "timestamp_s": 4738
+          "rank": null,
+          "name": "The Lord of the Rings",
+          "timestamp_s": 6918
         }
       ]
     }
   ],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }
