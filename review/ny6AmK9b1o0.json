@@ -2,7 +2,27 @@
   "id": "ny6AmK9b1o0",
   "title": "Populasi Orang India Beragama Sikh di Indonesia Ada Ratusan Ternyata Wow #podcastOKOC",
   "published_at": "2026-02-21T12:25:21Z",
+  "speakers": [
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 57
+    },
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 100
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

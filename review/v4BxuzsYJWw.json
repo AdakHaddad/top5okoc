@@ -2,7 +2,27 @@
   "id": "v4BxuzsYJWw",
   "title": "Nabi Yusuf Adalah Menteri Ekonomi Pemberantas Korupsi #podcastokoc",
   "published_at": "2026-03-02T14:24:36Z",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 42
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 43
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 46
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

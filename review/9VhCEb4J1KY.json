@@ -2,7 +2,21 @@
   "id": "9VhCEb4J1KY",
   "title": "Pindah Islam, Kristen, Pindah Islam Lagi. Itulah Bapaknya Arya Novrianus 👏🏻👏🏻👏🏻 #podcastokoc",
   "published_at": "2026-03-01T12:04:08Z",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 1
+    },
+    {
+      "id": "speaker_2",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 43
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

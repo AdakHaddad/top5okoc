@@ -2,7 +2,27 @@
   "id": "G99o_x0osIo",
   "title": "Jika Indonesia Ikut Perang Dunia Ketiga #podcastokoc",
   "published_at": "2026-03-11T13:41:20Z",
+  "speakers": [
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 40
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 42
+    },
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 46
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

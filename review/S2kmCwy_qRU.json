@@ -2,7 +2,27 @@
   "id": "S2kmCwy_qRU",
   "title": "Siapakah Manusia Pertama yang Bisa Nulis & Baca?? #podcastOKOC",
   "published_at": "2026-02-20T13:50:08Z",
+  "speakers": [
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 35
+    },
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 39
+    },
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 43
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

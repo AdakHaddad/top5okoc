@@ -2,7 +2,27 @@
   "id": "wHgUhABgXw8",
   "title": "KITA BISA JADI STEVE JOBS ATAU EINSTEIN #podcastOKOC",
   "published_at": "2026-02-21T09:29:00Z",
+  "speakers": [
+    {
+      "id": "0",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "1",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 5
+    },
+    {
+      "id": "2",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 21
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

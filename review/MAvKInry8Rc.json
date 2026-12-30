@@ -2,7 +2,27 @@
   "id": "MAvKInry8Rc",
   "title": "Kok Membun*h Cicak Dapat Pahala?? #podcastokoc",
   "published_at": "2026-03-12T11:51:19Z",
+  "speakers": [
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 47
+    },
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 49
+    },
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 51
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }

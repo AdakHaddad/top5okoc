@@ -2,7 +2,21 @@
   "id": "cssmzdCD4lo",
   "title": "PENGEN PINDAH ISLAM, TAPI YANG GAK SOLAT 5 WAKTU DULU #podcastOKOC",
   "published_at": "2026-02-23T08:44:47Z",
+  "speakers": [
+    {
+      "id": "oslo_ibrahim",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "oza_rangkuti",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 0
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 3,
   "approved": true
 }
