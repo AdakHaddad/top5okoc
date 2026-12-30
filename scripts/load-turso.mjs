@@ -103,7 +103,8 @@ for (const file of files) {
   }
   const speakers = videoSpeakers(video);
   const lists = video.lists.map((list) => curateList(list, video, speakers)).filter(Boolean);
-  if (lists.length) videos.push({ ...video, lists });
+  const guests = [...new Set([...speakers.values()].filter((name) => !knownHosts.has(name)))];
+  if (lists.length) videos.push({ ...video, lists, guests });
 }
 
 if (videos.length === 0) {
@@ -119,7 +120,8 @@ const statements = [
     sql: `CREATE TABLE IF NOT EXISTS videos (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
-      published_at TEXT
+      published_at TEXT,
+      guests_json TEXT NOT NULL DEFAULT '[]'
     )`,
   },
   {
@@ -151,8 +153,8 @@ let listCount = 0;
 let itemCount = 0;
 for (const video of videos) {
   statements.push({
-    sql: "INSERT INTO videos (id, title, published_at) VALUES (?, ?, ?)",
-    args: [video.id, video.title, video.published_at ?? null],
+    sql: "INSERT INTO videos (id, title, published_at, guests_json) VALUES (?, ?, ?, ?)",
+    args: [video.id, video.title, video.published_at ?? null, JSON.stringify(video.guests)],
   });
   video.lists.forEach((list, listIndex) => {
     const listId = `${video.id}:${listIndex}`;
@@ -182,6 +184,10 @@ for (const video of videos) {
 
 const db = createClient({ url, authToken });
 try {
+  const videoColumns = await db.execute("PRAGMA table_info(videos)");
+  if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "guests_json")) {
+    await db.execute("ALTER TABLE videos ADD COLUMN guests_json TEXT NOT NULL DEFAULT '[]'");
+  }
   const columns = await db.execute("PRAGMA table_info(lists)");
   if (columns.rows.length && !columns.rows.some((column) => column.name === "compilation_type")) {
     await db.execute("ALTER TABLE lists ADD COLUMN compilation_type TEXT");
