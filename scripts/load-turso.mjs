@@ -13,13 +13,9 @@ const aliasData = JSON.parse(await readFile("aliases.json", "utf8"));
 const aliases = new Map(
   Object.entries(aliasData).map(([key, value]) => [normalize(key), value]),
 );
-const speakerAliases = new Map([
-  ["oza rangkuti", "Oza Rangkuti"],
-  ["ozza rangkuti", "Oza Rangkuti"],
-  ["aozora rangkuti", "Oza Rangkuti"],
-  ["kemal palevi", "Kemal Palevi"],
-  ["oslo ibrahim", "Oslo Ibrahim"],
-]);
+const rosterConfig = JSON.parse(await readFile("speaker-rosters.json", "utf8"));
+const speakerAliases = new Map(Object.entries(rosterConfig.aliases));
+const knownHosts = new Set(speakerAliases.values());
 const compilationCounts = new Map([
   ["top_3", 3],
   ["top_5", 5],
@@ -28,16 +24,46 @@ const compilationCounts = new Map([
 const unknownSpeakerLabels = new Set([
   "unknown", "unknown speaker", "speaker unknown", "not identified",
   "unidentified", "anonymous", "n/a", "na", "none", "null",
-  "tidak diketahui", "tidak dikenal",
+  "tidak diketahui", "tidak dikenal", "riza rangkuti",
 ]);
 
-function curateList(list) {
+function canonicalSpeaker(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const name = value.trim().split(/\s+/).join(" ");
+  const key = normalize(name);
+  return unknownSpeakerLabels.has(key) ? null : speakerAliases.get(key) || name;
+}
+
+function videoSpeakers(video) {
+  const reviewed = rosterConfig.videos[video.id];
+  if (reviewed) return new Map(Object.entries(reviewed));
+  const speakers = new Map();
+  const names = new Set();
+  for (const person of Array.isArray(video.speakers) ? video.speakers : []) {
+    const name = canonicalSpeaker(person?.name);
+    if (!name || typeof person.id !== "string" || !/^[a-z0-9_]+$/.test(person.id)
+      || !["introduced", "addressed"].includes(person.basis)
+      || !Number.isInteger(person.timestamp_s) || person.timestamp_s < 0
+      || speakers.has(person.id) || names.has(normalize(name))) continue;
+    speakers.set(person.id, name);
+    names.add(normalize(name));
+  }
+  return speakers;
+}
+
+function curateList(list, video, speakers) {
   if (!list || typeof list !== "object" || !compilationCounts.has(list.compilation_type)) return null;
   if (typeof list.topic !== "string" || !list.topic.trim() || !Array.isArray(list.items)) return null;
-  if (typeof list.speaker !== "string" || !list.speaker.trim()) return null;
-  const speakerName = normalize(list.speaker);
-  if (unknownSpeakerLabels.has(speakerName)) return null;
-  const speaker = speakerAliases.get(speakerName) || list.speaker.trim().split(/\s+/).join(" ");
+  let speaker;
+  if (video.curation_version >= 3) {
+    speaker = speakers.get(list.speaker_id);
+  } else {
+    speaker = canonicalSpeaker(list.speaker);
+    const allowed = rosterConfig.videos[video.id]
+      ? new Set(Object.values(rosterConfig.videos[video.id])) : knownHosts;
+    if (!allowed.has(speaker)) return null;
+  }
+  if (!speaker) return null;
   const expected = compilationCounts.get(list.compilation_type);
   if (expected !== null && list.items.length !== expected) return null;
   if (expected === null && (list.items.length < 1 || list.items.length > 5)) return null;
@@ -75,7 +101,8 @@ for (const file of files) {
   if (!video.id || !video.title || !Array.isArray(video.lists)) {
     throw new Error(`Invalid approved review file: ${file}`);
   }
-  const lists = video.lists.map(curateList).filter(Boolean);
+  const speakers = videoSpeakers(video);
+  const lists = video.lists.map((list) => curateList(list, video, speakers)).filter(Boolean);
   if (lists.length) videos.push({ ...video, lists });
 }
 

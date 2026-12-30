@@ -16,25 +16,22 @@ FAILED_PATH = OUT / ".failed_videos.json"
 
 PROMPT = """Extract only explicit ranked-list compilations from this podcast video. Keep a compilation only when the speaker clearly frames it as a Top 3, Top 5, or Honorable Mention list. Exclude ordinary conversation, loose recommendations, incomplete lists, and topics that are not explicitly presented as one of those formats.
 
-Return JSON exactly as: {"lists":[{"compilation_type":"top_3"|"top_5"|"honorable_mention","topic":str,"speaker":str,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}
+Return JSON as {"speakers":[{"id":str,"name":str,"basis":"introduced"|"addressed","timestamp_s":int}],"lists":[{"compilation_type":"top_3"|"top_5"|"honorable_mention","topic":str,"speaker_id":str,"items":[{"rank":int|null,"name":str,"timestamp_s":int}]}]}.
 
-The speaker is the person who gives that specific list, not automatically the host or guest named in the episode title. Identify the speaker confidently from what is said in the video; if unclear, omit that compilation. Use consistent full names. For top_3 include exactly 3 distinct items ranked 1, 2, 3. For top_5 include exactly 5 distinct items ranked 1 through 5. For honorable_mention include only items explicitly called honorable mentions, with rank null. Do not combine the honorable mentions into the ranked top list. Timestamps are seconds from the start. If there are no qualifying compilations, return {"lists":[]}."""
+First identify the participants by names explicitly introduced or addressed in the episode, and record the timestamp of that evidence. Use one ID per person. Known hosts are Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi. Guests can be included when explicitly named. Never invent a name or turn a similar sounding name into a new person. A title alone cannot identify who gave a list. For each list use the ID of the person actually giving that list, based on the conversation. Omit the list if the speaker or turn is unclear. Do not guess from the topic.
 
-SPEAKER_ALIASES = {
-    "oza rangkuti": "Oza Rangkuti",
-    "ozza rangkuti": "Oza Rangkuti",
-    "aozora rangkuti": "Oza Rangkuti",
-    "kemal palevi": "Kemal Palevi",
-    "oslo ibrahim": "Oslo Ibrahim",
-}
+For top_3 include exactly 3 distinct items ranked 1, 2, 3. For top_5 include exactly 5 distinct items ranked 1 through 5. For honorable_mention include only items explicitly called honorable mentions, with rank null. Keep honorable mentions separate from ranked lists. Timestamps are seconds from the start. If there are no qualifying compilations, return {"speakers":[],"lists":[]}."""
+
+ROSTER_CONFIG = json.loads(pathlib.Path("speaker-rosters.json").read_text())
+SPEAKER_ALIASES = ROSTER_CONFIG["aliases"]
 
 COMPILATION_TYPES = {"top_3", "top_5", "honorable_mention"}
 UNKNOWN_SPEAKER_LABELS = {
     "unknown", "unknown speaker", "speaker unknown", "not identified",
     "unidentified", "anonymous", "n/a", "na", "none", "null",
-    "tidak diketahui", "tidak dikenal",
+    "tidak diketahui", "tidak dikenal", "riza rangkuti",
 }
-CURATION_VERSION = 2
+CURATION_VERSION = 3
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
@@ -44,18 +41,50 @@ def normalize_speaker(value):
         return None
     return SPEAKER_ALIASES.get(name.casefold(), name)
 
-def curate_lists(raw_lists):
+def video_prompt(vid):
+    known = ROSTER_CONFIG["videos"].get(vid)
+    if not known:
+        return PROMPT
+    return PROMPT + "\nReviewed participant IDs for this episode: " + json.dumps(known) + (
+        ". Use these exact IDs and names. Only attribute a list when the conversation identifies the speaker."
+    )
+
+def speaker_roster(vid, raw):
+    reviewed = ROSTER_CONFIG["videos"].get(vid)
+    if reviewed:
+        return [{"id": key, "name": name, "basis": "reviewed"} for key, name in reviewed.items()]
+    if not isinstance(raw, list):
+        return []
+    roster, ids, names = [], set(), set()
+    for person in raw:
+        if not isinstance(person, dict):
+            continue
+        key, name = person.get("id"), normalize_speaker(person.get("name"))
+        basis, timestamp = person.get("basis"), person.get("timestamp_s")
+        if (not isinstance(key, str) or not re.fullmatch(r"[a-z0-9_]+", key)
+                or not name or basis not in {"introduced", "addressed"}
+                or type(timestamp) is not int or timestamp < 0
+                or key in ids or name.casefold() in names):
+            continue
+        ids.add(key)
+        names.add(name.casefold())
+        roster.append({"id": key, "name": name, "basis": basis, "timestamp_s": timestamp})
+    return roster
+
+def curate_lists(raw_lists, roster):
     """Keep only complete, explicitly typed lists with an attributed speaker."""
     curated = []
     rejected = 0
     if not isinstance(raw_lists, list):
         return curated, 1
+    speakers = {person["id"]: person["name"] for person in roster}
     for raw in raw_lists:
         if not isinstance(raw, dict):
             rejected += 1
             continue
         kind = raw.get("compilation_type")
-        speaker = normalize_speaker(raw.get("speaker"))
+        speaker_id = raw.get("speaker_id")
+        speaker = speakers.get(speaker_id) if isinstance(speaker_id, str) else None
         topic = raw.get("topic")
         items = raw.get("items")
         if kind not in COMPILATION_TYPES or not speaker or not isinstance(topic, str) or not topic.strip() or not isinstance(items, list):
@@ -96,6 +125,7 @@ def curate_lists(raw_lists):
             "compilation_type": kind,
             "topic": " ".join(topic.split()),
             "speaker": speaker,
+            "speaker_id": speaker_id,
             "items": normalized_items,
         })
     return curated, rejected
@@ -105,7 +135,8 @@ def is_curated_record(path):
         return False
     try:
         record = json.loads(path.read_text())
-        curated, rejected = curate_lists(record.get("lists"))
+        roster = speaker_roster(record.get("id"), record.get("speakers"))
+        curated, rejected = curate_lists(record.get("lists"), roster)
         return (
             record.get("approved") is True
             and record.get("curation_version") == CURATION_VERSION
@@ -332,7 +363,7 @@ def gemini_extract_youtube(vid):
                 "mime_type": "video/mp4",
                 "file_uri": f"https://www.youtube.com/watch?v={vid}",
             }},
-            {"text": PROMPT},
+            {"text": video_prompt(vid)},
         ]}], "generationConfig": {
             "responseMimeType": "application/json",
             "mediaResolution": "MEDIA_RESOLUTION_LOW",
@@ -354,12 +385,12 @@ def gemini_extract_youtube_with_retry(vid):
             print(f"gemini-video {vid}: temporary API error; retrying in {delay}s")
             time.sleep(delay)
 
-def gemini_extract_transcript(text):
+def gemini_extract_transcript(text, vid):
     d = get_json(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         {"contents": [{"parts": [
             {"text": text},
-            {"text": PROMPT},
+            {"text": video_prompt(vid)},
         ]}], "generationConfig": {
             "responseMimeType": "application/json",
         }},
@@ -404,14 +435,16 @@ for v in pending:
             text = transcript_text(v["id"])
             if not text:
                 raise RuntimeError("no transcript (and direct video URL failed)")
-            out = gemini_extract_transcript(text)
+            out = gemini_extract_transcript(text, v["id"])
         if not isinstance(out.get("lists"), list):
             raise RuntimeError("Gemini response is missing a lists array")
-        curated, rejected = curate_lists(out["lists"])
+        roster = speaker_roster(v["id"], out.get("speakers"))
+        curated, rejected = curate_lists(out["lists"], roster)
         if rejected:
             print(f"curation {v['id']}: withheld {rejected} incomplete, untyped, or unattributed list(s)")
         path.write_text(json.dumps({
             **v,
+            "speakers": roster,
             "lists": curated,
             "curation_version": CURATION_VERSION,
             "approved": True,

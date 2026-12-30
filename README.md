@@ -18,6 +18,8 @@ The dashboard only includes explicit Top 3, Top 5, and Honorable Mention compila
 
 Legacy review files without the current curation version, a compilation type, a speaker, or complete list contents are treated as unfinished and re-extracted by the normal oldest-first backfill. The Turso loader also filters out invalid or untyped records and refuses to replace the database when it finds no valid compilations.
 
+Speaker attribution uses a participant roster for each video. Add reviewed participant IDs and names to `speaker-rosters.json` when an episode needs correction. Other episodes require an introduction or direct address with a timestamp. Each list references a participant ID, and lists with an unresolved speaker are withheld. The Sukraj episode has a reviewed roster for Sukraj, Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi.
+
 After that it runs daily with a default cap of 20 and only processes new matching episodes once the backfill is complete.
 
 To create the cookie secret, export YouTube cookies in Netscape format and base64-encode the file locally (for example, `base64 -w 0 cookies.txt` on Linux). Add the resulting string as the GitHub Actions secret `YOUTUBE_COOKIES_B64`; never commit the cookies file. Cookies expire, so export and update the secret again if YouTube later rejects it. Without this secret, the scraper still tries public timedtext captions and then unauthenticated `yt-dlp`.

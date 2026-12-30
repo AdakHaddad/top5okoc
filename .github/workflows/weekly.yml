@@ -9,7 +9,7 @@ on:
       scan_thumbnails: { description: "Check thumbnails when the title misses OKOC", type: boolean, default: false }
       max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
       retry_failed: { description: "Retry videos that failed in earlier runs", type: boolean, default: false }
-  push: { branches: [main], paths: ["review/**", "aliases.json", "scripts/**", "package.json", "netlify/functions/**"] }
+  push: { branches: [main], paths: ["review/**", "aliases.json", "speaker-rosters.json", "scripts/**", "package.json", "netlify/functions/**"] }
 jobs:
   extract:
     if: github.event_name != 'push' || github.actor != 'okoc-bot'
@@ -38,10 +38,12 @@ jobs:
           git diff --cached --quiet || (git commit -m "new episodes to review" && git push)
   load:
     needs: extract
-    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (needs.extract.result == 'success' || needs.extract.result == 'skipped')
+    if: always() && (github.event_name != 'workflow_dispatch' || !inputs.list_only) && (needs.extract.result == 'success' || needs.extract.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: |
           npm install
           node scripts/load-turso.mjs
