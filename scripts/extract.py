@@ -1,13 +1,15 @@
 # YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos.
 import base64, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 from verify_extraction import reconcile
+from discovery import discover, DISCOVERY_VERSION, PLAYLIST_ID
 
 YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
 VERIFY_MODEL = os.environ.get("GEMINI_VERIFY_MODEL") or "gemini-3.6-flash"
-CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
+OKOC_PLAYLIST_ID = os.environ.get("OKOC_PLAYLIST_ID") or PLAYLIST_ID
 FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or ".*", re.I)
 LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
-SCAN_THUMBNAILS = os.environ.get("SCAN_THUMBNAILS") == "true"
+SCAN_THUMBNAILS = (os.environ.get("SCAN_THUMBNAILS") or "true") == "true"
 YOUTUBE_COOKIES_B64 = os.environ.get("YOUTUBE_COOKIES_B64", "")
 MAX_THUMB_SCANS = int(os.environ.get("MAX_THUMB_SCANS") or "60")
 MAX_NEW_VIDEOS = int(os.environ.get("MAX_NEW_VIDEOS") or "10")
@@ -35,6 +37,7 @@ UNKNOWN_SPEAKER_LABELS = {
 }
 CURATION_VERSION = 5
 MAX_VERIFICATION_ATTEMPTS = 3
+PLAYLIST_IDS = set()
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
@@ -45,10 +48,13 @@ def normalize_speaker(value):
     return SPEAKER_ALIASES.get(name.casefold(), name)
 
 def video_prompt(vid):
+    prompt = PROMPT
+    if vid in PLAYLIST_IDS:
+        prompt += "\nThis video appears in the supplied OKOC playlist. Use that context when identifying the episode, while checking the actual conversation for every speaker and list."
     known = ROSTER_CONFIG["videos"].get(vid)
     if not known:
-        return PROMPT
-    return PROMPT + "\nReviewed participant IDs for this episode: " + json.dumps(known) + (
+        return prompt
+    return prompt + "\nReviewed participant IDs for this episode: " + json.dumps(known) + (
         ". Use these exact IDs and names. Only attribute a list when the conversation identifies the speaker."
     )
 
@@ -143,6 +149,7 @@ def is_curated_record(path):
         return (
             record.get("approved") is True
             and record.get("curation_version") == CURATION_VERSION
+            and (record.get("id") not in PLAYLIST_IDS or "playlist" in record.get("sources", []))
             and (record.get("verification", {}).get("status") == "confirmed"
                  or record.get("verification", {}).get("attempts", 0) >= MAX_VERIFICATION_ATTEMPTS)
             and record.get("episode_type") in {"podcast", "other", "uncertain"}
@@ -199,6 +206,8 @@ def thumbnail_mentions_okoc(vid):
     if thumb_scans_this_run >= MAX_THUMB_SCANS:
         return False
     result = False
+    evaluated = False
+    thumb_scans_this_run += 1
     for url in (t.format(vid=vid) for t in THUMBNAIL_URLS):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -219,13 +228,14 @@ def thumbnail_mentions_okoc(vid):
             )
             text = d["candidates"][0]["content"]["parts"][0]["text"].strip().upper()
             result = text.startswith("YES")
-            thumb_scans_this_run += 1
+            evaluated = True
             break  # first valid thumbnail evaluated; stop here
         except Exception:
             pass
         time.sleep(1.5)  # rate-limit between scan attempts
-    scanned[vid] = result
-    save_json(SCANNED_PATH, scanned)
+    if evaluated:
+        scanned[vid] = result
+        save_json(SCANNED_PATH, scanned)
     return result
 
 def vtt_timestamp_to_seconds(ts):
@@ -330,30 +340,12 @@ def parse_vtt_text(vtt):
     return "\n".join(out) if out else ""
 
 def videos():
-    candidates = []
-    for handle in CHANNELS:
-        ch = api("channels", part="contentDetails", forHandle=handle)
-        playlist, page = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"], ""
-        while True:
-            d = api("playlistItems", part="snippet,contentDetails", playlistId=playlist,
-                    maxResults=50, pageToken=page)
-            for i in d["items"]:
-                candidates.append(dict(
-                    id=i["contentDetails"]["videoId"],
-                    title=i["snippet"]["title"],
-                    published_at=i["contentDetails"].get("videoPublishedAt"),
-                ))
-            page = d.get("nextPageToken")
-            if not page: break
-
-    # Backfill old uploads first, and spend thumbnail-scan quota in the same order.
-    candidates.sort(key=lambda video: video["published_at"] or "")
-    seen = set()
+    previous = load_json(OUT / "_catalog.json", {})
+    candidates = discover(api, thumbnail_mentions_okoc, previous, OKOC_PLAYLIST_ID)
     for video in candidates:
-        if video["id"] in seen:
-            continue
-        seen.add(video["id"])
-        if FILTER.search(video["title"]) or thumbnail_mentions_okoc(video["id"]):
+        if "playlist" in video["sources"]:
+            PLAYLIST_IDS.add(video["id"])
+        if FILTER.search(video["title"]):
             yield video
 
 failed = set(load_json(FAILED_PATH, []))
@@ -447,9 +439,16 @@ pending = [
     if v["id"] not in existing
     and (RETRY_FAILED or v["id"] not in failed)
 ]
-# Finish untouched uploads before retrying failures, so persistent failures
-# cannot block the rest of the historical backfill.
-pending.sort(key=lambda video: video["id"] in failed)
+# Reserve capacity for recent releases while the historical backfill drains.
+# Persistent failures remain behind untouched videos.
+recent_cutoff = (datetime.now(timezone.utc) - timedelta(days=14)).date().isoformat()
+untouched = [video for video in pending if video["id"] not in failed]
+recent = [video for video in untouched if video["published_at"][:10] >= recent_cutoff]
+priority = sorted(recent, key=lambda video: video["published_at"], reverse=True)[:max(1, MAX_NEW_VIDEOS // 4)]
+priority_ids = {video["id"] for video in priority}
+pending = priority + [video for video in untouched if video["id"] not in priority_ids] + [
+    video for video in pending if video["id"] in failed
+]
 print(f"matched {len(matched)} videos; extracted {len(existing)}; pending {len(pending)}; previously failed {len(failed)}")
 
 if LIST_ONLY:
@@ -467,7 +466,7 @@ if LIST_ONLY:
 # or has not yet run, available to the manual review queue.
 if FILTER.pattern == ".*":
     catalog_path = OUT / "_catalog.json"
-    catalog = json.dumps({"videos": matched}, ensure_ascii=False, indent=2)
+    catalog = json.dumps({"discovery_version": DISCOVERY_VERSION, "videos": matched}, ensure_ascii=False, indent=2)
     if not catalog_path.exists() or catalog_path.read_text() != catalog:
         catalog_path.write_text(catalog)
 

@@ -90,6 +90,18 @@ function curateList(list, video, speakers) {
   };
 }
 
+const startDate = "2025-01-01";
+const isInDateRange = (video) => typeof video.published_at === "string" && video.published_at.slice(0, 10) >= startDate;
+let catalog = null;
+try {
+  catalog = JSON.parse(await readFile(path.join(reviewDir, "_catalog.json"), "utf8"));
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+}
+// Once the curated inventory exists, only import its discovered videos.
+const allowedIds = catalog?.discovery_version === 2
+  ? new Set((catalog.videos || []).filter(isInDateRange).map((video) => video.id)) : null;
+
 const files = (await readdir(reviewDir))
   .filter((file) => file.endsWith(".json") && !file.startsWith(".") && file !== "_catalog.json")
   .sort();
@@ -97,7 +109,7 @@ const files = (await readdir(reviewDir))
 const videos = [];
 for (const file of files) {
   const video = JSON.parse(await readFile(path.join(reviewDir, file), "utf8"));
-  if (video.approved !== true) continue;
+  if (video.approved !== true || !isInDateRange(video) || (allowedIds && !allowedIds.has(video.id))) continue;
   if (!video.id || !video.title || !Array.isArray(video.lists)) {
     throw new Error(`Invalid approved review file: ${file}`);
   }
@@ -112,16 +124,13 @@ for (const file of files) {
 
 // Include discovered uploads even when AI extraction has not succeeded yet.
 // They remain hidden from the public podcast view until classified.
-try {
-  const catalog = JSON.parse(await readFile(path.join(reviewDir, "_catalog.json"), "utf8"));
+if (catalog) {
   const loaded = new Set(videos.map((video) => video.id));
   for (const video of Array.isArray(catalog.videos) ? catalog.videos : []) {
-    if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || loaded.has(video.id)) continue;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || !isInDateRange(video) || loaded.has(video.id)) continue;
     videos.push({ ...video, lists: [], participants: [], guests: [], episodeType: "pending" });
     loaded.add(video.id);
   }
-} catch (error) {
-  if (error?.code !== "ENOENT") throw error;
 }
 
 if (!videos.some((video) => video.lists.length)) {

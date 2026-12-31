@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       list_only: { description: "Only list matching titles", type: boolean, default: false }
-      title_filter: { description: "Title regex; .* scans every upload", type: string, default: ".*" }
-      max_new_videos: { description: "Oldest unfinished episodes to process", type: number, default: 30 }
-      scan_thumbnails: { description: "Check thumbnails when the title misses OKOC", type: boolean, default: false }
+      title_filter: { description: "Title regex within discovered OKOC videos", type: string, default: ".*" }
+      max_new_videos: { description: "Maximum unfinished episodes to process", type: number, default: 30 }
+      scan_thumbnails: { description: "Check recent channel thumbnails when titles miss OKOC", type: boolean, default: true }
       max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
       retry_failed: { description: "Retry videos that failed in earlier runs", type: boolean, default: false }
   push: { branches: [main], paths: ["review/**", "aliases.json", "speaker-rosters.json", "scripts/**", "package.json", "netlify/functions/**"] }
@@ -30,8 +30,9 @@ jobs:
           GEMINI_VERIFY_MODEL: ${{ vars.GEMINI_VERIFY_MODEL || 'gemini-3.6-flash' }}
           YOUTUBE_COOKIES_B64: ${{ secrets.YOUTUBE_COOKIES_B64 }}
           TITLE_FILTER: ${{ inputs.title_filter || '.*' }}
+          OKOC_PLAYLIST_ID: ${{ vars.OKOC_PLAYLIST_ID || 'PLk3sZ1oPY0YYoX1LWFWCH5Zk_CEX-0JCm' }}
           LIST_ONLY: ${{ inputs.list_only }}
-          SCAN_THUMBNAILS: ${{ github.event_name == 'workflow_dispatch' && (inputs.scan_thumbnails && 'true' || 'false') || vars.SCAN_THUMBNAILS || 'false' }}
+          SCAN_THUMBNAILS: ${{ github.event_name != 'workflow_dispatch' || inputs.scan_thumbnails }}
           MAX_THUMB_SCANS: ${{ inputs.max_thumb_scans || vars.MAX_THUMB_SCANS || '60' }}
           MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '20' }}
           RETRY_FAILED: ${{ github.event_name == 'schedule' || inputs.retry_failed }}

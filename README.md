@@ -1,16 +1,22 @@
 # OKOC top 5 (no server)
 
-1. Push this folder to a GitHub repo (branch `main`). The OKOC dashboard is served from Celim at `https://celim.id/top5okoc`; its data is stored in Turso.
-2. In GitHub, Settings > Secrets and variables > Actions:
-   - Secrets: YOUTUBE_API_KEY, GEMINI_API_KEY, TURSO_DATABASE_URL, TURSO_AUTH_TOKEN. If YouTube blocks caption downloads, add `YOUTUBE_COOKIES_B64` as a base64-encoded Netscape-format cookies file exported from a signed-in YouTube browser.
-   - Variables:
-     - GEMINI_MODEL (default `gemini-3.5-flash-lite`)
-     - TITLE_FILTER (regex on video titles, default `okoc`)
-     - SCAN_THUMBNAILS (set `true` to also Gemini-scan the thumbnail when the title doesn't match; adds one Gemini call per candidate video)
-     - MAX_THUMB_SCANS (max new thumbnail Gemini scans per run, default `60`)
-3. Actions > okoc > Run workflow with "list_only" ticked to inspect the catalog. The log reports matched, extracted, pending, and failed videos.
-4. The default title regex is `.*`, which scans every upload from both configured channels. Leave "list_only" unticked to extract. The scheduled workflow processes 20 unfinished uploads every six hours, oldest first, then retries failures after untouched uploads. You can also dispatch batches of 30 manually. Thumbnail scanning is unnecessary with `.*`.
-5. Newly extracted files are approved automatically and loaded into Turso after extraction. To keep a file out of the dashboard, change its `approved` field to `false` before the loader runs.
+1. The dashboard is served from Celim at https://celim.id/top5okoc. Data is stored in Turso.
+2. In GitHub Actions secrets, configure `YOUTUBE_API_KEY`, `GEMINI_API_KEY`,
+   `TURSO_DATABASE_URL`, and `TURSO_AUTH_TOKEN`. Optional `YOUTUBE_COOKIES_B64`
+   supports caption fallback when YouTube requires sign-in.
+3. Historical discovery uses the [OKOC playlist](https://youtube.com/playlist?list=PLk3sZ1oPY0YYoX1LWFWCH5Zk_CEX-0JCm)
+   and keeps videos published from **2025-01-01** onward. Override the playlist ID
+   with the `OKOC_PLAYLIST_ID` repository variable if needed.
+4. Every six hours, Actions refreshes the playlist and checks recent uploads on
+   @KemalPaleviTV and @PodcastKeselAje. Channel discovery checks titles and
+   thumbnails for OKOC, with up to 60 new thumbnail checks per run. Discovered
+   videos stay in the inventory after the 60-day channel window.
+5. Untick `list_only` to extract. The default run processes 20 videos, reserving
+   a portion for recent releases while draining older episodes. Use
+   `title_filter=.*` for the full inventory. A manual run can change the batch
+   size or disable thumbnail checks. `list_only` prints the discovered queue.
+6. Actions loads the resulting records into Turso. The public dashboard shows
+   podcast-classified videos only. The optional review page handles exceptions.
 
 ## Dataset rules
 
@@ -20,7 +26,7 @@ Legacy review files without the current curation version, a compilation type, a 
 
 Speaker attribution uses a participant roster for each video. Add reviewed participant IDs and names to `speaker-rosters.json` when an episode needs correction. Other episodes require an introduction or direct address with a timestamp. Each list references a participant ID, and lists with an unresolved speaker are withheld. The Sukraj episode has a reviewed roster for Sukraj, Oza Rangkuti, Oslo Ibrahim, and Kemal Palevi.
 
-The catalog retains scanned uploads even when they contain no qualifying lists. Each record includes the episode classification and all identified participants. The dashboard shows podcast and unclassified videos by default, with an option to include other uploads. Existing reviews are reprocessed under the current curation version.
+The catalog retains discovered videos even when they contain no qualifying lists. Each extracted record includes the episode classification and identified participants. The public dashboard shows only podcast-classified videos. Existing reviews are reprocessed when the curation version or playlist source requires it.
 
 To create the cookie secret, export YouTube cookies in Netscape format and base64-encode the file locally (for example, `base64 -w 0 cookies.txt` on Linux). Add the resulting string as the GitHub Actions secret `YOUTUBE_COOKIES_B64`; never commit the cookies file. Cookies expire, so export and update the secret again if YouTube later rejects it. Without this secret, the scraper still tries public timedtext captions and then unauthenticated `yt-dlp`.
 
