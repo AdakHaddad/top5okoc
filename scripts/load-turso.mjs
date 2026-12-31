@@ -117,12 +117,14 @@ for (const file of files) {
   const lists = video.lists.map((list) => curateList(list, video, speakers)).filter(Boolean);
   const participants = [...new Set([...speakers.values(), ...lists.map((list) => list.speaker)])];
   const guests = participants.filter((name) => !knownHosts.has(name));
-  const episodeType = ["podcast", "other", "uncertain"].includes(video.episode_type)
-    ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
   const discovered = catalog?.discovery_version === 2
     ? catalog.videos.find((entry) => entry.id === video.id) : null;
-  videos.push({ ...video, lists, guests, participants, episodeType,
-    sources: discovered?.sources || video.sources || [] });
+  const sources = discovered?.sources || video.sources || [];
+  // Playlist membership is the channel owner's curated OKOC episode signal.
+  const episodeType = sources.includes("playlist") ? "podcast"
+    : ["podcast", "other", "uncertain"].includes(video.episode_type)
+      ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
+  videos.push({ ...video, lists, guests, participants, episodeType, sources });
 }
 
 // Include discovered uploads even when AI extraction has not succeeded yet.
@@ -131,8 +133,9 @@ if (catalog) {
   const loaded = new Set(videos.map((video) => video.id));
   for (const video of Array.isArray(catalog.videos) ? catalog.videos : []) {
     if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || !isInDateRange(video) || loaded.has(video.id)) continue;
-    videos.push({ ...video, lists: [], participants: [], guests: [], episodeType: "pending",
-      sources: Array.isArray(video.sources) ? video.sources : [] });
+    const sources = Array.isArray(video.sources) ? video.sources : [];
+    videos.push({ ...video, lists: [], participants: [], guests: [],
+      episodeType: sources.includes("playlist") ? "podcast" : "pending", sources });
     loaded.add(video.id);
   }
 }
