@@ -1,0 +1,23 @@
+{
+  "id": "zKrsj9fTeVw",
+  "title": "Jajan Sepatu : Episode #19 - Uus",
+  "published_at": "2019-10-11T09:48:19Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 9
+    },
+    {
+      "id": "speaker_2",
+      "name": "Uus",
+      "basis": "addressed",
+      "timestamp_s": 17
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

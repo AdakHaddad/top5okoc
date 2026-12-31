@@ -1,0 +1,53 @@
+{
+  "id": "IGttiW3RwAw",
+  "title": "Dengerin Podcast gak Sih?",
+  "published_at": "2020-05-02T13:03:06Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza",
+      "basis": "introduced",
+      "timestamp_s": 5
+    },
+    {
+      "id": "speaker_2",
+      "name": "Stellar",
+      "basis": "addressed",
+      "timestamp_s": 34
+    },
+    {
+      "id": "speaker_3",
+      "name": "Atid",
+      "basis": "addressed",
+      "timestamp_s": 103
+    },
+    {
+      "id": "speaker_4",
+      "name": "Malik",
+      "basis": "addressed",
+      "timestamp_s": 121
+    },
+    {
+      "id": "speaker_5",
+      "name": "Baprio",
+      "basis": "addressed",
+      "timestamp_s": 330
+    },
+    {
+      "id": "speaker_6",
+      "name": "Mika",
+      "basis": "addressed",
+      "timestamp_s": 407
+    },
+    {
+      "id": "speaker_7",
+      "name": "Remin",
+      "basis": "addressed",
+      "timestamp_s": 430
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

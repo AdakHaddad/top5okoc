@@ -1,0 +1,53 @@
+{
+  "id": "BzPgnue-3QM",
+  "title": "Putus sama Jovi, Langsung Nikah??? #KemTalks",
+  "published_at": "2019-12-12T07:58:55Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Martin Anugrah",
+      "basis": "introduced",
+      "timestamp_s": 34
+    },
+    {
+      "id": "speaker_3",
+      "name": "Nabila",
+      "basis": "addressed",
+      "timestamp_s": 137
+    }
+  ],
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "Tips move on",
+      "speaker": "Nabila",
+      "speaker_id": "speaker_3",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Ribound",
+          "timestamp_s": 1414
+        },
+        {
+          "rank": 2,
+          "name": "Curhat sama teman",
+          "timestamp_s": 1422
+        },
+        {
+          "rank": 3,
+          "name": "Halodoc",
+          "timestamp_s": 1528
+        }
+      ]
+    }
+  ],
+  "curation_version": 4,
+  "approved": true
+}

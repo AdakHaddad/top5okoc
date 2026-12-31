@@ -1,0 +1,23 @@
+{
+  "id": "bQhUzcLDtpg",
+  "title": "#PengabdiToilet : Almarhumah Nenek",
+  "published_at": "2020-04-30T08:03:10Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "randhika djamil",
+      "basis": "introduced",
+      "timestamp_s": 19
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 22
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}
