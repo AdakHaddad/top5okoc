@@ -422,6 +422,14 @@ if LIST_ONLY:
         print(state, v["published_at"], v["title"])
     raise SystemExit(0)
 
+# Keep the complete upload inventory, including videos whose extraction failed
+# or has not yet run, available to the manual review queue.
+if FILTER.pattern == ".*":
+    catalog_path = OUT / "_catalog.json"
+    catalog = json.dumps({"videos": matched}, ensure_ascii=False, indent=2)
+    if not catalog_path.exists() or catalog_path.read_text() != catalog:
+        catalog_path.write_text(catalog)
+
 done = 0
 for v in pending:
     path = OUT / f"{v['id']}.json"

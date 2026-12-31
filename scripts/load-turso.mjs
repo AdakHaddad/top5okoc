@@ -91,7 +91,7 @@ function curateList(list, video, speakers) {
 }
 
 const files = (await readdir(reviewDir))
-  .filter((file) => file.endsWith(".json") && !file.startsWith("."))
+  .filter((file) => file.endsWith(".json") && !file.startsWith(".") && file !== "_catalog.json")
   .sort();
 
 const videos = [];
@@ -108,6 +108,20 @@ for (const file of files) {
   const episodeType = ["podcast", "other", "uncertain"].includes(video.episode_type)
     ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
   videos.push({ ...video, lists, guests, participants, episodeType });
+}
+
+// Include discovered uploads even when AI extraction has not succeeded yet.
+// They remain hidden from the public podcast view until classified.
+try {
+  const catalog = JSON.parse(await readFile(path.join(reviewDir, "_catalog.json"), "utf8"));
+  const loaded = new Set(videos.map((video) => video.id));
+  for (const video of Array.isArray(catalog.videos) ? catalog.videos : []) {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || loaded.has(video.id)) continue;
+    videos.push({ ...video, lists: [], participants: [], guests: [], episodeType: "pending" });
+    loaded.add(video.id);
+  }
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
 }
 
 if (!videos.some((video) => video.lists.length)) {
@@ -188,8 +202,45 @@ for (const video of videos) {
   });
 }
 
+// Reapply human approvals inside the same write batch as the rebuild. Drafts
+// remain separate and never replace published data.
+statements.push(
+  { sql: `DELETE FROM items WHERE list_id IN (
+      SELECT l.id FROM lists l JOIN okoc_manual_reviews r ON r.video_id = l.video_id
+      WHERE r.published_json IS NOT NULL)` },
+  { sql: `DELETE FROM lists WHERE video_id IN (
+      SELECT video_id FROM okoc_manual_reviews WHERE published_json IS NOT NULL)` },
+  { sql: `UPDATE videos SET
+      episode_type = (SELECT json_extract(r.published_json, '$.episode_type') FROM okoc_manual_reviews r WHERE r.video_id = videos.id),
+      speakers_json = (SELECT json_group_array(json_extract(s.value, '$.name'))
+        FROM okoc_manual_reviews r, json_each(r.published_json, '$.speakers') s WHERE r.video_id = videos.id),
+      guests_json = (SELECT json_group_array(json_extract(s.value, '$.name'))
+        FROM okoc_manual_reviews r, json_each(r.published_json, '$.speakers') s
+        WHERE r.video_id = videos.id AND json_extract(s.value, '$.role') = 'guest')
+      WHERE id IN (SELECT video_id FROM okoc_manual_reviews WHERE published_json IS NOT NULL)` },
+  { sql: `INSERT INTO lists (id, video_id, topic, speaker, compilation_type)
+      SELECT r.video_id || ':manual:' || l.key, r.video_id,
+        json_extract(l.value, '$.topic'),
+        (SELECT json_extract(s.value, '$.name') FROM json_each(r.published_json, '$.speakers') s
+          WHERE json_extract(s.value, '$.id') = json_extract(l.value, '$.speaker_id') LIMIT 1),
+        json_extract(l.value, '$.compilation_type')
+      FROM okoc_manual_reviews r JOIN videos v ON v.id = r.video_id,
+        json_each(r.published_json, '$.lists') l WHERE r.published_json IS NOT NULL` },
+  { sql: `INSERT INTO items (list_id, rank, raw_name, canonical_name, timestamp_s)
+      SELECT r.video_id || ':manual:' || l.key, json_extract(i.value, '$.rank'),
+        json_extract(i.value, '$.name'), lower(trim(json_extract(i.value, '$.name'))),
+        json_extract(i.value, '$.timestamp_s')
+      FROM okoc_manual_reviews r JOIN videos v ON v.id = r.video_id,
+        json_each(r.published_json, '$.lists') l, json_each(l.value, '$.items') i
+      WHERE r.published_json IS NOT NULL` },
+);
+
 const db = createClient({ url, authToken });
 try {
+  await db.execute(`CREATE TABLE IF NOT EXISTS okoc_manual_reviews (
+    video_id TEXT PRIMARY KEY, draft_json TEXT NOT NULL, published_json TEXT,
+    status TEXT NOT NULL, revision TEXT NOT NULL, updated_at TEXT NOT NULL
+  )`);
   const videoColumns = await db.execute("PRAGMA table_info(videos)");
   if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "guests_json")) {
     await db.execute("ALTER TABLE videos ADD COLUMN guests_json TEXT NOT NULL DEFAULT '[]'");

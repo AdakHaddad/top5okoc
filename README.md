@@ -27,3 +27,15 @@ To create the cookie secret, export YouTube cookies in Netscape format and base6
 ## Turso data store
 
 The Celim dashboard reads Turso directly through its Cloudflare Worker. The OKOC GitHub Actions workflow requires `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` to refresh the database after extraction. Set the same Turso URL and a server-side token in both the OKOC and Zawaj repositories. Netlify Database is no longer used as a fallback.
+
+
+## Manual review di Celim
+
+Buka [Review kompilasi](https://celim.id/top5okoc/review) dan gunakan secret admin Celim
+(`ADMIN_APPROVE_SECRET`). Antrean mencakup unggahan yang ditemukan oleh workflow,
+termasuk video yang ekstraksinya belum berhasil. Putar video, koreksi pembicara dan
+daftar, lalu simpan draf atau pilih **Setujui dan terbitkan**.
+
+Persetujuan tersimpan di Turso dan diterapkan kembali saat impor berikutnya.
+Draf tidak mengubah dasbor publik. Jalankan workflow dengan `title_filter=.*`
+untuk memperbarui inventaris unggahan lengkap.
