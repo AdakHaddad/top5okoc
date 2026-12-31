@@ -119,7 +119,10 @@ for (const file of files) {
   const guests = participants.filter((name) => !knownHosts.has(name));
   const episodeType = ["podcast", "other", "uncertain"].includes(video.episode_type)
     ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
-  videos.push({ ...video, lists, guests, participants, episodeType });
+  const discovered = catalog?.discovery_version === 2
+    ? catalog.videos.find((entry) => entry.id === video.id) : null;
+  videos.push({ ...video, lists, guests, participants, episodeType,
+    sources: discovered?.sources || video.sources || [] });
 }
 
 // Include discovered uploads even when AI extraction has not succeeded yet.
@@ -128,7 +131,8 @@ if (catalog) {
   const loaded = new Set(videos.map((video) => video.id));
   for (const video of Array.isArray(catalog.videos) ? catalog.videos : []) {
     if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || !isInDateRange(video) || loaded.has(video.id)) continue;
-    videos.push({ ...video, lists: [], participants: [], guests: [], episodeType: "pending" });
+    videos.push({ ...video, lists: [], participants: [], guests: [], episodeType: "pending",
+      sources: Array.isArray(video.sources) ? video.sources : [] });
     loaded.add(video.id);
   }
 }
@@ -149,7 +153,8 @@ const statements = [
       published_at TEXT,
       guests_json TEXT NOT NULL DEFAULT '[]',
       speakers_json TEXT NOT NULL DEFAULT '[]',
-      episode_type TEXT NOT NULL DEFAULT 'uncertain'
+      episode_type TEXT NOT NULL DEFAULT 'uncertain',
+      sources_json TEXT NOT NULL DEFAULT '[]'
     )`,
   },
   {
@@ -181,9 +186,9 @@ let listCount = 0;
 let itemCount = 0;
 for (const video of videos) {
   statements.push({
-    sql: "INSERT INTO videos (id, title, published_at, guests_json, speakers_json, episode_type) VALUES (?, ?, ?, ?, ?, ?)",
+    sql: "INSERT INTO videos (id, title, published_at, guests_json, speakers_json, episode_type, sources_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
     args: [video.id, video.title, video.published_at ?? null, JSON.stringify(video.guests),
-      JSON.stringify(video.participants), video.episodeType],
+      JSON.stringify(video.participants), video.episodeType, JSON.stringify(video.sources || [])],
   });
   video.lists.forEach((list, listIndex) => {
     const listId = `${video.id}:${listIndex}`;
@@ -259,6 +264,9 @@ try {
   }
   if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "episode_type")) {
     await db.execute("ALTER TABLE videos ADD COLUMN episode_type TEXT NOT NULL DEFAULT 'uncertain'");
+  }
+  if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "sources_json")) {
+    await db.execute("ALTER TABLE videos ADD COLUMN sources_json TEXT NOT NULL DEFAULT '[]'");
   }
   const columns = await db.execute("PRAGMA table_info(lists)");
   if (columns.rows.length && !columns.rows.some((column) => column.name === "compilation_type")) {

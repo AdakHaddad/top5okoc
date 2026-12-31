@@ -5,7 +5,7 @@
    `TURSO_DATABASE_URL`, and `TURSO_AUTH_TOKEN`. Optional `YOUTUBE_COOKIES_B64`
    supports caption fallback when YouTube requires sign-in.
 3. Historical discovery uses the [OKOC playlist](https://youtube.com/playlist?list=PLk3sZ1oPY0YYoX1LWFWCH5Zk_CEX-0JCm)
-   and keeps videos published from **2025-01-01** onward. Override the playlist ID
+   and keeps videos published from **2025-01-01** onward. Only playlist entries and recent OKOC-tagged channel uploads appear in the review queue and dashboard. Override the playlist ID
    with the `OKOC_PLAYLIST_ID` repository variable if needed.
 4. Every six hours, Actions refreshes the playlist and checks recent uploads on
    @KemalPaleviTV and @PodcastKeselAje. Channel discovery checks titles and

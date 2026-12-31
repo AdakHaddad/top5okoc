@@ -345,7 +345,7 @@ def videos():
     for video in candidates:
         if "playlist" in video["sources"]:
             PLAYLIST_IDS.add(video["id"])
-        if FILTER.search(video["title"]):
+        if FILTER.search(video["title"]) or "playlist" in video.get("sources", []):
             yield video
 
 failed = set(load_json(FAILED_PATH, []))
