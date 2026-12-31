@@ -1,7 +1,7 @@
 name: okoc
 concurrency:
   group: okoc-collection-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 on:
   schedule: [{ cron: "0 */6 * * *" }]
   workflow_dispatch:
@@ -12,13 +12,14 @@ on:
       scan_thumbnails: { description: "Check recent channel thumbnails when titles miss OKOC", type: boolean, default: true }
       max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
       retry_failed: { description: "Retry videos that failed in earlier runs", type: boolean, default: false }
-  push: { branches: [main], paths: ["review/**", "aliases.json", "speaker-rosters.json", "scripts/**", "package.json", "netlify/functions/**"] }
+  push: { branches: [main], paths: ["review/**", "aliases.json", "speaker-rosters.json", "scripts/**", "package.json", "netlify/functions/**", ".github/workflows/weekly.yml"] }
 jobs:
   extract:
     if: >
       (github.event_name != 'push' || github.actor != 'okoc-bot') &&
       !(github.event_name == 'push' &&
-        contains(join(github.event.commits.*.modified, ','), 'scripts/load-turso.mjs'))
+        (contains(join(github.event.commits.*.modified, ','), 'scripts/load-turso.mjs') ||
+         contains(join(github.event.commits.*.modified, ','), '.github/workflows/weekly.yml')))
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
