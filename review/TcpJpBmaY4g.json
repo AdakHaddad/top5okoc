@@ -1,0 +1,41 @@
+{
+  "id": "TcpJpBmaY4g",
+  "title": "Sejarah HARAM NYA ALKOHOL",
+  "published_at": "2026-02-25T13:01:02Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 49
+    },
+    {
+      "id": "speaker_2",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 51
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 56
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}
