@@ -1,0 +1,42 @@
+{
+  "id": "AmFlvVVqfbs",
+  "title": "Cowok dengan GAYA RAMBUT TERBAIK SEJAGAT RAYA jatuh kepada?? 🤔",
+  "published_at": "2026-12-25T00:36:53Z",
+  "sources": [
+    "playlist",
+    "@KemalPaleviTV"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 1540
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 56
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 58
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 2,
+    "second_lists": 6,
+    "confirmed_lists": 0
+  }
+}

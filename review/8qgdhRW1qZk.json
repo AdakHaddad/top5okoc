@@ -1,0 +1,41 @@
+{
+  "id": "8qgdhRW1qZk",
+  "title": "Semangat Ya Awkarin. Semoga Nemu Cowok Mokondo Terbaik Aminn",
+  "published_at": "2026-01-08T11:41:03Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "1",
+      "name": "Oslo Ibrahim",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "2",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 25
+    },
+    {
+      "id": "3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 41
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 1,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}

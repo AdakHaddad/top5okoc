@@ -1,0 +1,47 @@
+{
+  "id": "WoM3xd9xtF0",
+  "title": "Prediksi 2027 (ft. Dustin Tiffani)",
+  "published_at": "2026-12-29T03:00:31Z",
+  "sources": [
+    "@PodcastKeselAje"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "dustin",
+      "name": "Dustin Tiffani",
+      "basis": "introduced",
+      "timestamp_s": 49
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 51
+    },
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 55
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 48
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 8,
+    "confirmed_lists": 0
+  }
+}

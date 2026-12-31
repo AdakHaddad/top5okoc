@@ -1,0 +1,41 @@
+{
+  "id": "K5M8iiRcISY",
+  "title": "Jaman Nabi Adam gimana yee?",
+  "published_at": "2026-02-19T13:00:39Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 54
+    },
+    {
+      "id": "2",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 47
+    },
+    {
+      "id": "3",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 50
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}
