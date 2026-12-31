@@ -1,7 +1,9 @@
 # YouTube playlist -> review/<video_id>.json. Runs in GitHub Actions; skips finished videos.
 import base64, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
+from verify_extraction import reconcile
 
 YT, KEY, MODEL = os.environ["YOUTUBE_API_KEY"], os.environ["GEMINI_API_KEY"], os.environ["GEMINI_MODEL"]
+VERIFY_MODEL = os.environ.get("GEMINI_VERIFY_MODEL") or "gemini-3.6-flash"
 CHANNELS = ["@KemalPaleviTV", "@PodcastKeselAje"]
 FILTER = re.compile((os.environ.get("TITLE_FILTER") or "").strip() or ".*", re.I)
 LIST_ONLY = os.environ.get("LIST_ONLY") == "true"
@@ -31,7 +33,8 @@ UNKNOWN_SPEAKER_LABELS = {
     "unidentified", "anonymous", "n/a", "na", "none", "null",
     "tidak diketahui", "tidak dikenal", "riza rangkuti",
 }
-CURATION_VERSION = 4
+CURATION_VERSION = 5
+MAX_VERIFICATION_ATTEMPTS = 3
 
 def normalize_speaker(value):
     if not isinstance(value, str) or not value.strip():
@@ -140,6 +143,8 @@ def is_curated_record(path):
         return (
             record.get("approved") is True
             and record.get("curation_version") == CURATION_VERSION
+            and (record.get("verification", {}).get("status") == "confirmed"
+                 or record.get("verification", {}).get("attempts", 0) >= MAX_VERIFICATION_ATTEMPTS)
             and record.get("episode_type") in {"podcast", "other", "uncertain"}
             and rejected == 0
             and len(curated) == len(record.get("lists", []))
@@ -356,15 +361,25 @@ failed = set(load_json(FAILED_PATH, []))
 def save_failed():
     save_json(FAILED_PATH, sorted(failed))
 
-def gemini_extract_youtube(vid):
+def extraction_prompt(vid, independent=False):
+    prompt = video_prompt(vid)
+    if independent:
+        prompt += ("\nIndependently verify the episode from the source. Reconstruct the "
+                   "speaker roster and every explicit list from the conversation. Pay special "
+                   "attention to who speaks each item and to introductions. Return only "
+                   "evidence-supported names and lists; use uncertain when classification is unclear.")
+    return prompt
+
+def gemini_extract_youtube(vid, independent=False):
+    model = VERIFY_MODEL if independent else MODEL
     d = get_json(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         {"contents": [{"parts": [
             {"file_data": {
                 "mime_type": "video/mp4",
                 "file_uri": f"https://www.youtube.com/watch?v={vid}",
             }},
-            {"text": video_prompt(vid)},
+            {"text": extraction_prompt(vid, independent)},
         ]}], "generationConfig": {
             "responseMimeType": "application/json",
             "mediaResolution": "MEDIA_RESOLUTION_LOW",
@@ -373,12 +388,12 @@ def gemini_extract_youtube(vid):
     )
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
 
-def gemini_extract_youtube_with_retry(vid):
+def gemini_extract_youtube_with_retry(vid, independent=False):
     """Retry temporary Gemini capacity and rate-limit errors before falling back."""
     retryable = ("HTTP 429:", "HTTP 500:", "HTTP 502:", "HTTP 503:", "HTTP 504:")
     for attempt in range(4):
         try:
-            return gemini_extract_youtube(vid)
+            return gemini_extract_youtube(vid, independent)
         except RuntimeError as e:
             if attempt == 3 or not any(code in str(e) for code in retryable):
                 raise
@@ -386,18 +401,44 @@ def gemini_extract_youtube_with_retry(vid):
             print(f"gemini-video {vid}: temporary API error; retrying in {delay}s")
             time.sleep(delay)
 
-def gemini_extract_transcript(text, vid):
+def gemini_extract_transcript(text, vid, independent=False):
+    model = VERIFY_MODEL if independent else MODEL
     d = get_json(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         {"contents": [{"parts": [
             {"text": text},
-            {"text": video_prompt(vid)},
+            {"text": extraction_prompt(vid, independent)},
         ]}], "generationConfig": {
             "responseMimeType": "application/json",
         }},
         {"Content-Type": "application/json", "x-goog-api-key": KEY},
     )
     return json.loads(d["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def extract_pass(vid, cache, independent=False):
+    try:
+        return gemini_extract_youtube_with_retry(vid, independent)
+    except RuntimeError as error:
+        print(f"gemini-video {vid} failed: {error}")
+    if "transcript" not in cache:
+        cache["transcript"] = transcript_text(vid)
+    if not cache["transcript"]:
+        raise RuntimeError("no transcript (and direct video URL failed)")
+    return gemini_extract_transcript(cache["transcript"], vid, independent)
+
+
+def validated(vid, out):
+    if not isinstance(out, dict) or not isinstance(out.get("lists"), list):
+        raise RuntimeError("Gemini response is missing a lists array")
+    episode_type = out.get("episode_type")
+    if episode_type not in {"podcast", "other", "uncertain"}:
+        raise RuntimeError("Gemini response is missing a valid episode type")
+    if vid in ROSTER_CONFIG["videos"]:
+        episode_type = "podcast"
+    roster = speaker_roster(vid, out.get("speakers"))
+    lists, rejected = curate_lists(out["lists"], roster)
+    return episode_type, roster, lists, rejected
 
 matched = list(videos())
 existing = {v["id"] for v in matched if is_curated_record(OUT / f"{v['id']}.json")}
@@ -436,37 +477,36 @@ for v in pending:
     if done >= MAX_NEW_VIDEOS: break  # oldest unfinished videos drain first
     done += 1
     try:
-        out = None
-        # 1) Primary: pass YouTube URL directly to Gemini (no datacenter IP block)
-        try:
-            out = gemini_extract_youtube_with_retry(v["id"])
-        except Exception as ve:
-            print(f"gemini-video {v['id']} failed: {type(ve).__name__} {ve}")
-        # 2) Fallback: fetch transcript (timedtext / yt-dlp) and send text to Gemini
-        if out is None:
-            text = transcript_text(v["id"])
-            if not text:
-                raise RuntimeError("no transcript (and direct video URL failed)")
-            out = gemini_extract_transcript(text, v["id"])
-        if not isinstance(out.get("lists"), list):
-            raise RuntimeError("Gemini response is missing a lists array")
-        episode_type = out.get("episode_type")
-        if episode_type not in {"podcast", "other", "uncertain"}:
-            raise RuntimeError("Gemini response is missing a valid episode type")
-        if v["id"] in ROSTER_CONFIG["videos"]:
-            episode_type = "podcast"
-        roster = speaker_roster(v["id"], out.get("speakers"))
-        curated, rejected = curate_lists(out["lists"], roster)
-        if rejected:
-            print(f"curation {v['id']}: withheld {rejected} incomplete, untyped, or unattributed list(s)")
-        path.write_text(json.dumps({
-            **v,
-            "episode_type": episode_type,
-            "speakers": roster,
-            "lists": curated,
-            "curation_version": CURATION_VERSION,
-            "approved": True,
-        }, ensure_ascii=False, indent=2))
+        cache = {}
+        first = validated(v["id"], extract_pass(v["id"], cache))
+        second = validated(v["id"], extract_pass(v["id"], cache, independent=True))
+        episode_type, roster, curated, disagreement = reconcile(*first[:3], *second[:3], first[3], second[3])
+        previous = {}
+        if path.exists():
+            previous = json.loads(path.read_text())
+        prior = previous.get("verification", {}) if previous.get("curation_version") == CURATION_VERSION else {}
+        attempts = prior.get("attempts", 0) + 1
+        verification = {
+            "status": "partial" if disagreement else "confirmed",
+            "extract_model": MODEL, "verify_model": VERIFY_MODEL,
+            "attempts": attempts,
+            "first_lists": len(first[2]), "second_lists": len(second[2]),
+            "confirmed_lists": len(curated),
+        }
+        candidate = {
+            **v, "episode_type": episode_type, "speakers": roster, "lists": curated,
+            "curation_version": CURATION_VERSION, "approved": True, "verification": verification,
+        }
+        # Retain the strongest corroborated result across retries.
+        if prior and previous.get("approved") is True and prior.get("status") == "partial":
+            old_score = (previous.get("episode_type") != "uncertain",
+                         len(previous.get("lists", [])), len(previous.get("speakers", [])))
+            new_score = (episode_type != "uncertain", len(curated), len(roster))
+            if disagreement and old_score > new_score:
+                candidate = {**previous, "verification": {**prior, "attempts": attempts}}
+        path.write_text(json.dumps(candidate, ensure_ascii=False, indent=2))
+        if disagreement:
+            print(f"verification {v['id']}: partial, attempt {attempts}/{MAX_VERIFICATION_ATTEMPTS}")
         failed.discard(v["id"])
         save_failed()
         print("ok", v["title"])

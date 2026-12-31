@@ -39,3 +39,21 @@ daftar, lalu simpan draf atau pilih **Setujui dan terbitkan**.
 Persetujuan tersimpan di Turso dan diterapkan kembali saat impor berikutnya.
 Draf tidak mengubah dasbor publik. Jalankan workflow dengan `title_filter=.*`
 untuk memperbarui inventaris unggahan lengkap.
+
+
+## Autonomous verification
+
+The extractor makes two source-based passes. The first uses `GEMINI_MODEL`
+(default `gemini-3.5-flash-lite` in Actions), and the second uses
+`GEMINI_VERIFY_MODEL` (default `gemini-3.6-flash`). Set either GitHub Actions
+repository variable to change the model. Check your project's free-tier access
+and quotas before a large backfill.
+
+Only speakers and lists corroborated by both passes are retained. Lists must
+agree on speaker, type, ordered items, a similar topic, and timestamps within
+120 seconds. Disagreements are retried on later runs up to three successful
+verification attempts. Remaining partial results retain only corroborated
+entries. Manual approvals in Turso continue to override automated imports.
+
+Version 5 reprocesses older records in batches. Two model passes can still
+agree on a mistake or both miss a list. Review remains available for exceptions.
