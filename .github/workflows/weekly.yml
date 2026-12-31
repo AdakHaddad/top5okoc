@@ -15,7 +15,10 @@ on:
   push: { branches: [main], paths: ["review/**", "aliases.json", "speaker-rosters.json", "scripts/**", "package.json", "netlify/functions/**"] }
 jobs:
   extract:
-    if: github.event_name != 'push' || github.actor != 'okoc-bot'
+    if: >
+      (github.event_name != 'push' || github.actor != 'okoc-bot') &&
+      !(github.event_name == 'push' &&
+        contains(join(github.event.commits.*.modified, ','), 'scripts/load-turso.mjs'))
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
