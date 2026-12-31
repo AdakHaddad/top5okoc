@@ -35,29 +35,8 @@ jobs:
           MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '20' }}
           RETRY_FAILED: ${{ github.event_name == 'schedule' || inputs.retry_failed }}
       - if: always() && (github.event_name != 'workflow_dispatch' || !inputs.list_only)
-        run: |
-          git config user.name okoc-bot
-          git config user.email actions@users.noreply.github.com
-          git add review
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git commit -m "new episodes to review"
-          for attempt in 1 2 3 4; do
-            git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort
-              echo "Review files conflict with newer changes. Preserving remote data."
-              exit 1
-            fi
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push raced with another update; retrying ($attempt/4)."
-            sleep "$((attempt * 2))"
-          done
-          echo "Could not push after four attempts."
-          exit 1
+        run: bash scripts/publish-reviews.sh
+
   load:
     needs: extract
     if: always() && (github.event_name != 'workflow_dispatch' || !inputs.list_only) && (needs.extract.result == 'success' || needs.extract.result == 'skipped')
