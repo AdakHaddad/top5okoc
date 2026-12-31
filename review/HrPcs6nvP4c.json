@@ -3,39 +3,17 @@
   "title": "NONTON COLDPLAY DI MELBOURNE #KemVlog",
   "published_at": "2016-12-19T15:19:35Z",
   "episode_type": "other",
-  "speakers": [
-    {
-      "id": "speaker_1",
-      "name": "Kemal Palevi",
-      "basis": "introduced",
-      "timestamp_s": 1
-    }
-  ],
-  "lists": [
-    {
-      "compilation_type": "top_3",
-      "topic": "Tempat terbaik untuk beli sneakers di Melbourne",
-      "speaker": "Kemal Palevi",
-      "speaker_id": "speaker_1",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Foot Locker",
-          "timestamp_s": 1024
-        },
-        {
-          "rank": 2,
-          "name": "Sneaker Boy",
-          "timestamp_s": 1033
-        },
-        {
-          "rank": 3,
-          "name": "Culture Kings",
-          "timestamp_s": 1051
-        }
-      ]
-    }
-  ],
-  "curation_version": 4,
-  "approved": true
+  "speakers": [],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 1,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
 }

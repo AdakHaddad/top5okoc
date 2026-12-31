@@ -5,6 +5,15 @@
   "episode_type": "other",
   "speakers": [],
   "lists": [],
-  "curation_version": 4,
-  "approved": true
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
 }
