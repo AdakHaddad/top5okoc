@@ -2,7 +2,16 @@
   "id": "p_FXj3z6UGw",
   "title": "Interview Shawn Mendes di Manila #KemVlog",
   "published_at": "2017-03-23T08:30:01Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 11
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 4,
   "approved": true
 }

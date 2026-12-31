@@ -2,7 +2,34 @@
   "id": "18jI0C29Opw",
   "title": "PARA PECINTA AIR JORDAN #KemTalks",
   "published_at": "2016-09-14T20:57:47Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Jovi",
+      "basis": "introduced",
+      "timestamp_s": 10
+    },
+    {
+      "id": "speaker_3",
+      "name": "Rayi Putra",
+      "basis": "introduced",
+      "timestamp_s": 101
+    },
+    {
+      "id": "speaker_4",
+      "name": "Isser James",
+      "basis": "introduced",
+      "timestamp_s": 101
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 4,
   "approved": true
 }

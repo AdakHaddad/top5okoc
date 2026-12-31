@@ -2,7 +2,22 @@
   "id": "Yyfct9V5esE",
   "title": "BEDANYA YEEZY BOOST 350 YANG ORI & YANG KW #KemTalks",
   "published_at": "2016-08-24T00:17:09Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "jovial_da_lopez",
+      "name": "Jovial da Lopez",
+      "basis": "introduced",
+      "timestamp_s": 9
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 4,
   "approved": true
 }

@@ -2,7 +2,70 @@
   "id": "emsDsqKP_fg",
   "title": "AUDISI STAND UP COMEDY INDONESIA #KemVlog",
   "published_at": "2017-02-17T07:00:02Z",
+  "episode_type": "uncertain",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Oza Rangkuti",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Agus P",
+      "basis": "introduced",
+      "timestamp_s": 51
+    },
+    {
+      "id": "speaker_3",
+      "name": "Ferry",
+      "basis": "introduced",
+      "timestamp_s": 117
+    },
+    {
+      "id": "speaker_4",
+      "name": "Aap",
+      "basis": "introduced",
+      "timestamp_s": 210
+    },
+    {
+      "id": "speaker_5",
+      "name": "Zanzam",
+      "basis": "introduced",
+      "timestamp_s": 234
+    },
+    {
+      "id": "speaker_6",
+      "name": "Panji",
+      "basis": "introduced",
+      "timestamp_s": 521
+    },
+    {
+      "id": "speaker_7",
+      "name": "Indra Jegel",
+      "basis": "introduced",
+      "timestamp_s": 601
+    },
+    {
+      "id": "speaker_8",
+      "name": "Kiki CJR",
+      "basis": "introduced",
+      "timestamp_s": 730
+    },
+    {
+      "id": "speaker_9",
+      "name": "Awwe",
+      "basis": "introduced",
+      "timestamp_s": 798
+    },
+    {
+      "id": "speaker_10",
+      "name": "Arditya Taqwa",
+      "basis": "introduced",
+      "timestamp_s": 851
+    }
+  ],
   "lists": [],
-  "curation_version": 2,
+  "curation_version": 4,
   "approved": true
 }

@@ -2,7 +2,56 @@
   "id": "FcdPLNx5yx0",
   "title": "SEPATU WAJIB PUNYA DI AWAL 2017 #KemTalks",
   "published_at": "2017-02-11T05:00:01Z",
-  "lists": [],
-  "curation_version": 2,
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_0",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_1",
+      "name": "Israr",
+      "basis": "introduced",
+      "timestamp_s": 30
+    }
+  ],
+  "lists": [
+    {
+      "compilation_type": "top_5",
+      "topic": "Sneakers to own in early 2017",
+      "speaker": "Israr",
+      "speaker_id": "speaker_1",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Air Jordan 9 Space Jam",
+          "timestamp_s": 299
+        },
+        {
+          "rank": 2,
+          "name": "Adidas Ultraboost Triple Black",
+          "timestamp_s": 334
+        },
+        {
+          "rank": 3,
+          "name": "Air Jordan 11 Space Jam",
+          "timestamp_s": 529
+        },
+        {
+          "rank": 4,
+          "name": "Yeezy Boost 350 V2 Oreo",
+          "timestamp_s": 617
+        },
+        {
+          "rank": 5,
+          "name": "Adidas NMD Bape",
+          "timestamp_s": 716
+        }
+      ]
+    }
+  ],
+  "curation_version": 4,
   "approved": true
 }

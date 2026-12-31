@@ -2,11 +2,21 @@
   "id": "HrPcs6nvP4c",
   "title": "NONTON COLDPLAY DI MELBOURNE #KemVlog",
   "published_at": "2016-12-19T15:19:35Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 1
+    }
+  ],
   "lists": [
     {
       "compilation_type": "top_3",
-      "topic": "tempat terbaik di melbourne untuk nyari sepatu",
-      "speaker": "unknown",
+      "topic": "Tempat terbaik untuk beli sneakers di Melbourne",
+      "speaker": "Kemal Palevi",
+      "speaker_id": "speaker_1",
       "items": [
         {
           "rank": 1,
@@ -26,6 +36,6 @@
       ]
     }
   ],
-  "curation_version": 2,
+  "curation_version": 4,
   "approved": true
 }
