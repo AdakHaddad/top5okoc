@@ -1,0 +1,23 @@
+{
+  "id": "SDSFmJchUcc",
+  "title": "Bahas Basket - Format Baru NBA All Star",
+  "published_at": "2018-01-30T08:37:02Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 40
+    },
+    {
+      "id": "paul_palele",
+      "name": "Paul Palele",
+      "basis": "introduced",
+      "timestamp_s": 45
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

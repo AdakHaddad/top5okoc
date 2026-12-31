@@ -1,0 +1,23 @@
+{
+  "id": "WCTmRAdGVzA",
+  "title": "Jajan Sepatu : episode #8 - Dochi Sadega",
+  "published_at": "2018-04-11T08:45:00Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Dochi Sadega",
+      "basis": "introduced",
+      "timestamp_s": 35
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

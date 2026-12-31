@@ -1,0 +1,23 @@
+{
+  "id": "r6_pNZmUmE4",
+  "title": "Jajan Sepatu : Episode #17 - Daniel Wenas",
+  "published_at": "2019-07-24T13:35:20Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 8
+    },
+    {
+      "id": "daniel_wenas",
+      "name": "Daniel Wenas",
+      "basis": "introduced",
+      "timestamp_s": 9
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

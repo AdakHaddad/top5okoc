@@ -1,0 +1,23 @@
+{
+  "id": "lZGpYXWfsTo",
+  "title": "Jajan Sepatu : Episode #3 - Kevin Hendrawan",
+  "published_at": "2018-01-10T10:00:05Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Yk Hendrawan",
+      "basis": "introduced",
+      "timestamp_s": 22
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

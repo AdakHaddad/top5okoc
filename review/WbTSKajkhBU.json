@@ -1,0 +1,41 @@
+{
+  "id": "WbTSKajkhBU",
+  "title": "Anak Kota Sok-Sokan Melaut, Hadeeeeh #KemVlog",
+  "published_at": "2017-11-08T11:12:06Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Jeki",
+      "basis": "introduced",
+      "timestamp_s": 950
+    }
+  ],
+  "lists": [
+    {
+      "compilation_type": "top_3",
+      "topic": "Loh Liang walking trails",
+      "speaker": "Jeki",
+      "speaker_id": "speaker_1",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Long trek",
+          "timestamp_s": 955
+        },
+        {
+          "rank": 2,
+          "name": "Medium trek",
+          "timestamp_s": 1005
+        },
+        {
+          "rank": 3,
+          "name": "Short trek",
+          "timestamp_s": 1012
+        }
+      ]
+    }
+  ],
+  "curation_version": 4,
+  "approved": true
+}

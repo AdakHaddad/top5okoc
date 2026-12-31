@@ -1,0 +1,57 @@
+{
+  "id": "6W-vOVL9ji0",
+  "title": "Jajan Sepatu : Episode #7 - Sean Gelael",
+  "published_at": "2018-04-02T07:00:00Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 0
+    },
+    {
+      "id": "sean",
+      "name": "Sean Gelael",
+      "basis": "introduced",
+      "timestamp_s": 29
+    }
+  ],
+  "lists": [
+    {
+      "compilation_type": "top_5",
+      "topic": "Air Jordan shoes Sean Gelael wants",
+      "speaker": "Sean Gelael",
+      "speaker_id": "sean",
+      "items": [
+        {
+          "rank": 1,
+          "name": "Air Jordan 1",
+          "timestamp_s": 331
+        },
+        {
+          "rank": 2,
+          "name": "Air Jordan 2",
+          "timestamp_s": 331
+        },
+        {
+          "rank": 3,
+          "name": "Air Jordan 3",
+          "timestamp_s": 331
+        },
+        {
+          "rank": 4,
+          "name": "Air Jordan 4",
+          "timestamp_s": 332
+        },
+        {
+          "rank": 5,
+          "name": "Air Jordan 10",
+          "timestamp_s": 334
+        }
+      ]
+    }
+  ],
+  "curation_version": 4,
+  "approved": true
+}

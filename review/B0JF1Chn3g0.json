@@ -1,0 +1,23 @@
+{
+  "id": "B0JF1Chn3g0",
+  "title": "Jajan Sepatu : Episode #12 - Jovial Da Lopez",
+  "published_at": "2018-09-30T12:54:25Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 8
+    },
+    {
+      "id": "jovial",
+      "name": "Jovial Da Lopez",
+      "basis": "introduced",
+      "timestamp_s": 9
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

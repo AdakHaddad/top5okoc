@@ -1,0 +1,23 @@
+{
+  "id": "Ty1Y0v5tz3s",
+  "title": "Indosiar - Singapore - Solo #KemVlog",
+  "published_at": "2018-07-20T09:01:23Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 0
+    },
+    {
+      "id": "speaker_2",
+      "name": "Ilham Akbar Habibie",
+      "basis": "introduced",
+      "timestamp_s": 412
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "RsJzM2Yp7vI",
+  "title": "Jajan Sepatu : Episode #5 - DJ Yasmin",
+  "published_at": "2018-02-06T09:00:01Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal_palevi",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 14
+    },
+    {
+      "id": "dj_yasmin",
+      "name": "DJ Yasmin",
+      "basis": "introduced",
+      "timestamp_s": 43
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

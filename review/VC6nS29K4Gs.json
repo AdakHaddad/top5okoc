@@ -1,0 +1,29 @@
+{
+  "id": "VC6nS29K4Gs",
+  "title": "Semoga Jodoh #1 - Cewek Tinder",
+  "published_at": "2018-05-19T07:00:01Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal",
+      "basis": "addressed",
+      "timestamp_s": 16
+    },
+    {
+      "id": "speaker_2",
+      "name": "Pak Budi",
+      "basis": "addressed",
+      "timestamp_s": 119
+    },
+    {
+      "id": "speaker_3",
+      "name": "Mal",
+      "basis": "addressed",
+      "timestamp_s": 213
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

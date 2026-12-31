@@ -1,0 +1,35 @@
+{
+  "id": "CfjORap-ZPE",
+  "title": "Gue Bikin Tim Basket Guys! #KemVlog",
+  "published_at": "2018-03-22T09:00:01Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_0",
+      "name": "Rico",
+      "basis": "introduced",
+      "timestamp_s": 634
+    },
+    {
+      "id": "speaker_1",
+      "name": "Rayi",
+      "basis": "introduced",
+      "timestamp_s": 714
+    },
+    {
+      "id": "speaker_2",
+      "name": "Isser",
+      "basis": "introduced",
+      "timestamp_s": 738
+    },
+    {
+      "id": "speaker_3",
+      "name": "Andovi",
+      "basis": "introduced",
+      "timestamp_s": 822
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

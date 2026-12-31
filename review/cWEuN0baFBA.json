@@ -1,0 +1,29 @@
+{
+  "id": "cWEuN0baFBA",
+  "title": "Kenapa Kami Cinta Basket? Ft. Skinnyindonesian24 #TukarPikiran",
+  "published_at": "2018-05-05T13:54:48Z",
+  "episode_type": "other",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 23
+    },
+    {
+      "id": "speaker_2",
+      "name": "Andovi",
+      "basis": "addressed",
+      "timestamp_s": 355
+    },
+    {
+      "id": "speaker_3",
+      "name": "Jovial",
+      "basis": "addressed",
+      "timestamp_s": 432
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}

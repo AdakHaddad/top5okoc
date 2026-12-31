@@ -1,0 +1,29 @@
+{
+  "id": "rd5_2i_MxkI",
+  "title": "Jodoh Pilih Sendiri atau Dipilihin ?#KepoinPilpres",
+  "published_at": "2019-03-18T14:48:33Z",
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "speaker_1",
+      "name": "Andovi da Lopez",
+      "basis": "addressed",
+      "timestamp_s": 16
+    },
+    {
+      "id": "speaker_2",
+      "name": "Jovial da Lopez",
+      "basis": "addressed",
+      "timestamp_s": 18
+    },
+    {
+      "id": "speaker_3",
+      "name": "Kemal Palevi",
+      "basis": "addressed",
+      "timestamp_s": 21
+    }
+  ],
+  "lists": [],
+  "curation_version": 4,
+  "approved": true
+}
