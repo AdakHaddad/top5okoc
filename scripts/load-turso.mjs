@@ -124,7 +124,8 @@ for (const file of files) {
   const episodeType = sources.includes("playlist") ? "podcast"
     : ["podcast", "other", "uncertain"].includes(video.episode_type)
       ? video.episode_type : rosterConfig.videos[video.id] ? "podcast" : "uncertain";
-  videos.push({ ...video, lists, guests, participants, episodeType, sources });
+  const extractionStatus = video.verification?.status === "partial" ? "partial" : "complete";
+  videos.push({ ...video, lists, guests, participants, episodeType, sources, extractionStatus });
 }
 
 // Include discovered uploads even when AI extraction has not succeeded yet.
@@ -135,7 +136,7 @@ if (catalog) {
     if (!/^[A-Za-z0-9_-]{11}$/.test(video.id) || !video.title || !isInDateRange(video) || loaded.has(video.id)) continue;
     const sources = Array.isArray(video.sources) ? video.sources : [];
     videos.push({ ...video, lists: [], participants: [], guests: [],
-      episodeType: sources.includes("playlist") ? "podcast" : "pending", sources });
+      episodeType: sources.includes("playlist") ? "podcast" : "pending", sources, extractionStatus: "pending" });
     loaded.add(video.id);
   }
 }
@@ -157,7 +158,8 @@ const statements = [
       guests_json TEXT NOT NULL DEFAULT '[]',
       speakers_json TEXT NOT NULL DEFAULT '[]',
       episode_type TEXT NOT NULL DEFAULT 'uncertain',
-      sources_json TEXT NOT NULL DEFAULT '[]'
+      sources_json TEXT NOT NULL DEFAULT '[]',
+      extraction_status TEXT NOT NULL DEFAULT 'complete'
     )`,
   },
   {
@@ -189,9 +191,9 @@ let listCount = 0;
 let itemCount = 0;
 for (const video of videos) {
   statements.push({
-    sql: "INSERT INTO videos (id, title, published_at, guests_json, speakers_json, episode_type, sources_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    sql: "INSERT INTO videos (id, title, published_at, guests_json, speakers_json, episode_type, sources_json, extraction_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     args: [video.id, video.title, video.published_at ?? null, JSON.stringify(video.guests),
-      JSON.stringify(video.participants), video.episodeType, JSON.stringify(video.sources || [])],
+      JSON.stringify(video.participants), video.episodeType, JSON.stringify(video.sources || []), video.extractionStatus],
   });
   video.lists.forEach((list, listIndex) => {
     const listId = `${video.id}:${listIndex}`;
@@ -235,6 +237,8 @@ statements.push(
         FROM okoc_manual_reviews r, json_each(r.published_json, '$.speakers') s
         WHERE r.video_id = videos.id AND json_extract(s.value, '$.role') = 'guest')
       WHERE id IN (SELECT video_id FROM okoc_manual_reviews WHERE published_json IS NOT NULL)` },
+  { sql: `UPDATE videos SET extraction_status = 'complete'
+      WHERE id IN (SELECT video_id FROM okoc_manual_reviews WHERE published_json IS NOT NULL)` },
   { sql: `INSERT INTO lists (id, video_id, topic, speaker, compilation_type)
       SELECT r.video_id || ':manual:' || l.key, r.video_id,
         json_extract(l.value, '$.topic'),
@@ -270,6 +274,9 @@ try {
   }
   if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "sources_json")) {
     await db.execute("ALTER TABLE videos ADD COLUMN sources_json TEXT NOT NULL DEFAULT '[]'");
+  }
+  if (videoColumns.rows.length && !videoColumns.rows.some((column) => column.name === "extraction_status")) {
+    await db.execute("ALTER TABLE videos ADD COLUMN extraction_status TEXT NOT NULL DEFAULT 'complete'");
   }
   const columns = await db.execute("PRAGMA table_info(lists)");
   if (columns.rows.length && !columns.rows.some((column) => column.name === "compilation_type")) {

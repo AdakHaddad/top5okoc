@@ -8,7 +8,7 @@ on:
     inputs:
       list_only: { description: "Only list matching titles", type: boolean, default: false }
       title_filter: { description: "Title regex within discovered OKOC videos", type: string, default: ".*" }
-      max_new_videos: { description: "Maximum unfinished episodes to process", type: number, default: 30 }
+      max_new_videos: { description: "Maximum unfinished episodes to process", type: number, default: 50 }
       scan_thumbnails: { description: "Check recent channel thumbnails when titles miss OKOC", type: boolean, default: true }
       max_thumb_scans: { description: "Maximum new thumbnail checks in this run", type: number, default: 60 }
       retry_failed: { description: "Retry videos that failed in earlier runs", type: boolean, default: false }
@@ -38,7 +38,7 @@ jobs:
           LIST_ONLY: ${{ inputs.list_only }}
           SCAN_THUMBNAILS: ${{ github.event_name != 'workflow_dispatch' || inputs.scan_thumbnails }}
           MAX_THUMB_SCANS: ${{ inputs.max_thumb_scans || vars.MAX_THUMB_SCANS || '60' }}
-          MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '20' }}
+          MAX_NEW_VIDEOS: ${{ inputs.max_new_videos || '50' }}
           RETRY_FAILED: ${{ github.event_name == 'schedule' || inputs.retry_failed }}
       - if: always() && (github.event_name != 'workflow_dispatch' || !inputs.list_only)
         run: bash scripts/publish-reviews.sh
