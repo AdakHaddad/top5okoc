@@ -1,0 +1,41 @@
+{
+  "id": "TYixsfKYLIs",
+  "title": "Jika Perang Dunia Ketiga Pecah, Ini Cara Kami Bertahan Hidup!",
+  "published_at": "2026-01-22T13:22:04Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 60
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 104
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 104
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}

@@ -12,13 +12,13 @@
       "id": "speaker_1",
       "name": "Oza Rangkuti",
       "basis": "introduced",
-      "timestamp_s": 37
+      "timestamp_s": 38
     },
     {
       "id": "speaker_2",
       "name": "Oslo Ibrahim",
       "basis": "introduced",
-      "timestamp_s": 39
+      "timestamp_s": 40
     },
     {
       "id": "speaker_3",
@@ -34,8 +34,8 @@
     "status": "partial",
     "extract_model": "gemini-3.5-flash-lite",
     "verify_model": "gemini-3.6-flash",
-    "attempts": 1,
-    "first_lists": 2,
+    "attempts": 2,
+    "first_lists": 0,
     "second_lists": 2,
     "confirmed_lists": 0
   }

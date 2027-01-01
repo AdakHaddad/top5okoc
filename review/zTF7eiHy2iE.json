@@ -2,126 +2,40 @@
   "id": "zTF7eiHy2iE",
   "title": "Kami Wibu & Kami Bangga! Jauh-jauh Buat yang gak Suka Anime! #podcastOKOC",
   "published_at": "2026-02-28T07:46:53Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
   "speakers": [
     {
-      "id": "speaker_0",
+      "id": "speaker_1",
       "name": "Oza Rangkuti",
       "basis": "introduced",
       "timestamp_s": 46
     },
     {
-      "id": "speaker_1",
+      "id": "speaker_2",
       "name": "Oslo Ibrahim",
       "basis": "introduced",
-      "timestamp_s": 48
-    },
-    {
-      "id": "speaker_2",
-      "name": "Kemal Palevi",
-      "basis": "introduced",
-      "timestamp_s": 52
+      "timestamp_s": 47
     },
     {
       "id": "speaker_3",
-      "name": "Aryan Novriano",
+      "name": "Kemal Palevi",
       "basis": "introduced",
-      "timestamp_s": 233
+      "timestamp_s": 51
     }
   ],
-  "lists": [
-    {
-      "compilation_type": "top_3",
-      "topic": "anime kesukaan",
-      "speaker": "Aryan Novriano",
-      "speaker_id": "speaker_3",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Naruto",
-          "timestamp_s": 355
-        },
-        {
-          "rank": 2,
-          "name": "One Piece",
-          "timestamp_s": 335
-        },
-        {
-          "rank": 3,
-          "name": "Bleach",
-          "timestamp_s": 722
-        }
-      ]
-    },
-    {
-      "compilation_type": "top_3",
-      "topic": "Attack on Titan",
-      "speaker": "Aryan Novriano",
-      "speaker_id": "speaker_3",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Levi",
-          "timestamp_s": 615
-        },
-        {
-          "rank": 2,
-          "name": "Jean",
-          "timestamp_s": 620
-        },
-        {
-          "rank": 3,
-          "name": "Erwin",
-          "timestamp_s": 634
-        }
-      ]
-    },
-    {
-      "compilation_type": "top_3",
-      "topic": "anime kesukaan",
-      "speaker": "Kemal Palevi",
-      "speaker_id": "speaker_2",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Beck",
-          "timestamp_s": 1297
-        },
-        {
-          "rank": 2,
-          "name": "Prince of Tennis",
-          "timestamp_s": 1326
-        },
-        {
-          "rank": 3,
-          "name": "Bakuman",
-          "timestamp_s": 1343
-        }
-      ]
-    },
-    {
-      "compilation_type": "top_3",
-      "topic": "Dragon Ball",
-      "speaker": "Kemal Palevi",
-      "speaker_id": "speaker_2",
-      "items": [
-        {
-          "rank": 1,
-          "name": "Tranks",
-          "timestamp_s": 4420
-        },
-        {
-          "rank": 2,
-          "name": "Vegeta",
-          "timestamp_s": 4427
-        },
-        {
-          "rank": 3,
-          "name": "Mr Satan",
-          "timestamp_s": 4443
-        }
-      ]
-    }
-  ],
-  "curation_version": 3,
-  "approved": true
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 3,
+    "second_lists": 1,
+    "confirmed_lists": 0
+  }
 }

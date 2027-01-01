@@ -1,0 +1,41 @@
+{
+  "id": "dSn2mald2Jw",
+  "title": "Gila, Udah Main di Vindes, Tapi Masih gak Terkenal Juga Oslo",
+  "published_at": "2026-01-29T13:56:28Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "kemal",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 17
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 22
+    },
+    {
+      "id": "oslo",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 22
+    }
+  ],
+  "lists": [],
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "partial",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 2,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}

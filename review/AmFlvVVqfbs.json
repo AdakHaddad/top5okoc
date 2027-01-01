@@ -9,22 +9,22 @@
   "episode_type": "podcast",
   "speakers": [
     {
-      "id": "kemal",
-      "name": "Kemal Palevi",
-      "basis": "introduced",
-      "timestamp_s": 1540
-    },
-    {
-      "id": "oza",
+      "id": "1",
       "name": "Oza Rangkuti",
       "basis": "introduced",
-      "timestamp_s": 56
+      "timestamp_s": 55
     },
     {
-      "id": "oslo",
+      "id": "2",
       "name": "Oslo Ibrahim",
       "basis": "introduced",
-      "timestamp_s": 58
+      "timestamp_s": 57
+    },
+    {
+      "id": "3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 100
     }
   ],
   "lists": [],
@@ -34,9 +34,9 @@
     "status": "partial",
     "extract_model": "gemini-3.5-flash-lite",
     "verify_model": "gemini-3.6-flash",
-    "attempts": 1,
-    "first_lists": 2,
-    "second_lists": 6,
+    "attempts": 2,
+    "first_lists": 3,
+    "second_lists": 3,
     "confirmed_lists": 0
   }
 }

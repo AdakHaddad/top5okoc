@@ -34,7 +34,7 @@
     "status": "partial",
     "extract_model": "gemini-3.5-flash-lite",
     "verify_model": "gemini-3.6-flash",
-    "attempts": 1,
+    "attempts": 2,
     "first_lists": 0,
     "second_lists": 1,
     "confirmed_lists": 0

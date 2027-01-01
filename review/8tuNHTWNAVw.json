@@ -2,27 +2,40 @@
   "id": "8tuNHTWNAVw",
   "title": "Nabi Nuh Dakwah 950 Tahun, Followersnya Cuma 80?? #podcastOKOC",
   "published_at": "2026-02-22T13:17:48Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
   "speakers": [
     {
-      "id": "oslo",
+      "id": "speaker_1",
       "name": "Oslo Ibrahim",
       "basis": "introduced",
-      "timestamp_s": 46
+      "timestamp_s": 47
     },
     {
-      "id": "kemal",
+      "id": "speaker_2",
       "name": "Kemal Palevi",
       "basis": "introduced",
-      "timestamp_s": 50
+      "timestamp_s": 51
     },
     {
-      "id": "oza",
+      "id": "speaker_3",
       "name": "Oza Rangkuti",
       "basis": "addressed",
-      "timestamp_s": 139
+      "timestamp_s": 129
     }
   ],
   "lists": [],
-  "curation_version": 3,
-  "approved": true
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
 }

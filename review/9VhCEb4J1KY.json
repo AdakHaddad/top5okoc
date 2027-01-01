@@ -2,21 +2,46 @@
   "id": "9VhCEb4J1KY",
   "title": "Pindah Islam, Kristen, Pindah Islam Lagi. Itulah Bapaknya Arya Novrianus 👏🏻👏🏻👏🏻 #podcastokoc",
   "published_at": "2026-03-01T12:04:08Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
   "speakers": [
     {
       "id": "speaker_1",
-      "name": "Oslo Ibrahim",
+      "name": "Oza Rangkuti",
       "basis": "addressed",
-      "timestamp_s": 1
+      "timestamp_s": 0
     },
     {
       "id": "speaker_2",
       "name": "Kemal Palevi",
       "basis": "introduced",
-      "timestamp_s": 43
+      "timestamp_s": 42
+    },
+    {
+      "id": "speaker_3",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 38
+    },
+    {
+      "id": "speaker_4",
+      "name": "Arya",
+      "basis": "addressed",
+      "timestamp_s": 49
     }
   ],
   "lists": [],
-  "curation_version": 3,
-  "approved": true
+  "curation_version": 5,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
 }
