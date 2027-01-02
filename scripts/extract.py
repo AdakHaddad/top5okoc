@@ -467,6 +467,7 @@ candidate must point to its corrected list in the returned lists array.
     if episode_type != "podcast" or rejected or not isinstance(decisions, list):
         return None
     seen, referenced = set(), set()
+    uncertain = False
     for decision in decisions:
         if not isinstance(decision, dict):
             return None
@@ -479,11 +480,13 @@ candidate must point to its corrected list in the returned lists array.
             if type(target) is not int or target not in range(len(lists)):
                 return None
             referenced.add(target)
+        elif verdict == "uncertain" and target is None:
+            uncertain = True
         elif verdict != "rejected" or target is not None:
             return None
     if len(seen) != len(candidates) or referenced != set(range(len(lists))) or not roster:
         return None
-    return episode_type, roster, lists, decisions
+    return episode_type, roster, lists, decisions, not uncertain
 
 matched = list(videos())
 existing = {v["id"] for v in matched if is_curated_record(OUT / f"{v['id']}.json")}
@@ -545,8 +548,8 @@ for v in pending:
             try:
                 resolved = adjudicate(v["id"], cache, first, second)
                 if resolved:
-                    episode_type, roster, curated, decisions = resolved
-                    disagreement = False
+                    episode_type, roster, curated, decisions, complete = resolved
+                    disagreement = not complete
             except Exception as error:
                 print(f"adjudication {v['id']}: {type(error).__name__} {error}")
         previous = {}
@@ -565,7 +568,7 @@ for v in pending:
         if decisions is not None:
             verification["method"] = "source_adjudication"
             verification["decisions"] = decisions
-        elif disagreement:
+        if disagreement:
             verification["candidates"] = {"first": first[2], "second": second[2]}
         candidate = {
             **v, "episode_type": episode_type, "speakers": roster, "lists": curated,
