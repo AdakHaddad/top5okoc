@@ -1,0 +1,42 @@
+{
+  "id": "am3dMuEAGSs",
+  "title": "Kisah Nabi dengan 700 istri",
+  "published_at": "2026-03-05T14:01:31Z",
+  "sources": [
+    "playlist"
+  ],
+  "episode_type": "podcast",
+  "speakers": [
+    {
+      "id": "1",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
+      "timestamp_s": 32
+    },
+    {
+      "id": "2",
+      "name": "Oslo Ibrahim",
+      "basis": "introduced",
+      "timestamp_s": 35
+    },
+    {
+      "id": "3",
+      "name": "Kemal Palevi",
+      "basis": "introduced",
+      "timestamp_s": 38
+    }
+  ],
+  "lists": [],
+  "curation_version": 6,
+  "approved": true,
+  "verification": {
+    "status": "confirmed",
+    "extract_model": "gemini-3.5-flash-lite",
+    "verify_model": "gemini-3.6-flash",
+    "attempts": 1,
+    "last_attempt_at": "2027-01-02T04:13:46.313541+00:00",
+    "first_lists": 0,
+    "second_lists": 0,
+    "confirmed_lists": 0
+  }
+}

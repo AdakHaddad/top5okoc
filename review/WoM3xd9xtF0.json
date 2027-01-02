@@ -33,15 +33,1379 @@
     }
   ],
   "lists": [],
-  "curation_version": 5,
+  "curation_version": 6,
   "approved": true,
   "verification": {
     "status": "partial",
     "extract_model": "gemini-3.5-flash-lite",
     "verify_model": "gemini-3.6-flash",
-    "attempts": 2,
-    "first_lists": 2,
+    "attempts": 1,
+    "last_attempt_at": "2027-01-02T04:01:04.848177+00:00",
+    "first_lists": 40,
     "second_lists": 4,
-    "confirmed_lists": 0
+    "confirmed_lists": 0,
+    "candidates": {
+      "first": [
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 5052
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 5849
+            },
+            {
+              "rank": 3,
+              "name": "Air putih",
+              "timestamp_s": 6133
+            },
+            {
+              "rank": 4,
+              "name": "Es Manis",
+              "timestamp_s": 6302
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 7114
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_3",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 6504
+            },
+            {
+              "rank": 2,
+              "name": "Fanta butterscotch cream latte",
+              "timestamp_s": 6524
+            },
+            {
+              "rank": 3,
+              "name": "Macha oat latte",
+              "timestamp_s": 7015
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_3",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 8400
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 8899
+            },
+            {
+              "rank": 3,
+              "name": "Sabarilla",
+              "timestamp_s": 9321
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 10051
+            },
+            {
+              "rank": 2,
+              "name": "Jus alpukat",
+              "timestamp_s": 10113
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 10611
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 10622
+            },
+            {
+              "rank": 5,
+              "name": "Maccha oat latte",
+              "timestamp_s": 10813
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 11054
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 11211
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 11611
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 12101
+            },
+            {
+              "rank": 5,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 12323
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 13359
+            },
+            {
+              "rank": 2,
+              "name": "Jus alpukat",
+              "timestamp_s": 13917
+            },
+            {
+              "rank": 3,
+              "name": "Sabarilla",
+              "timestamp_s": 14138
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 14217
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 14502
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 14952
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 15024
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 15028
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 15033
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 15124
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 16503
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 16523
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 16611
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 16709
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 16956
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 18210
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 18512
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 18938
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 19430
+            },
+            {
+              "rank": 5,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 19556
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 20110
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 20812
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 21111
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 21303
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 21652
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 22434
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 22449
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 22538
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 22616
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 22714
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 23410
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 23512
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 23538
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 24010
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 24300
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 24901
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 25114
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 25338
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 25700
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 26034
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 26903
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 26914
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 26938
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 27016
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 27214
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 28010
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 28112
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 28138
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 28610
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 28900
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 29601
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 29814
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 30038
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 30400
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 30734
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 31403
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 31414
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 31438
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 31516
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 31714
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 32510
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 32612
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 32638
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 33110
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 33400
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 34101
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 34314
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 34538
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 34900
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 35234
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 35903
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 35914
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 35938
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 36016
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 36214
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 37010
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 37112
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 37138
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 37610
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 37900
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 38601
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 38814
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 39038
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 39400
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 39734
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 40403
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 40414
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 40438
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 40516
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 40714
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 41510
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 41612
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 41638
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 42110
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 42400
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 43101
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 43314
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 43538
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 43900
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 44234
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 44903
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 44914
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 44938
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 45016
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 45214
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 46010
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 46112
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 46138
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 46610
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 46900
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 47601
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 47814
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 48038
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 48400
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 48734
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 49403
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 49414
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 49438
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 49516
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 49714
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 50510
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 50612
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 50638
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 51110
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 51400
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 52101
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 52314
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 52538
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 52900
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 53234
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 53903
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 53914
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 53938
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 54016
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 54214
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 55010
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 55112
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 55138
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 55610
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 55900
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 56601
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 56814
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 57038
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 57400
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 57734
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 58403
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 58414
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 58438
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 58516
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 58714
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 59510
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 59612
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 59638
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 60110
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 60400
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 61101
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 61314
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 61538
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 61900
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 62234
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "oslo",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Cataime",
+              "timestamp_s": 62903
+            },
+            {
+              "rank": 2,
+              "name": "Negroni",
+              "timestamp_s": 62914
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 62938
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 63016
+            },
+            {
+              "rank": 5,
+              "name": "Jus alpukat",
+              "timestamp_s": 63214
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustin",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Air zam-zam",
+              "timestamp_s": 64010
+            },
+            {
+              "rank": 2,
+              "name": "Fore butterscotch cream latte",
+              "timestamp_s": 64112
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 64138
+            },
+            {
+              "rank": 4,
+              "name": "Maccha oat latte",
+              "timestamp_s": 64610
+            },
+            {
+              "rank": 5,
+              "name": "Fore Donut",
+              "timestamp_s": 64900
+            }
+          ]
+        },
+        {
+          "compilation_type": "top_5",
+          "topic": "minuman favorit",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "oza",
+          "items": [
+            {
+              "rank": 1,
+              "name": "Beer",
+              "timestamp_s": 65601
+            },
+            {
+              "rank": 2,
+              "name": "Pop Ice Bubble Gum",
+              "timestamp_s": 65814
+            },
+            {
+              "rank": 3,
+              "name": "Sanca",
+              "timestamp_s": 66038
+            },
+            {
+              "rank": 4,
+              "name": "Steh manis",
+              "timestamp_s": 66400
+            },
+            {
+              "rank": 5,
+              "name": "Cataime",
+              "timestamp_s": 66734
+            }
+          ]
+        }
+      ],
+      "second": [
+        {
+          "compilation_type": "honorable_mention",
+          "topic": "Honorable Mention Minuman Nunggu",
+          "speaker": "Kemal Palevi",
+          "speaker_id": "kemalpalevi",
+          "items": [
+            {
+              "rank": null,
+              "name": "5 A Day Juice Boost",
+              "timestamp_s": 3628
+            }
+          ]
+        },
+        {
+          "compilation_type": "honorable_mention",
+          "topic": "Honorable Mention Minuman Nunggu",
+          "speaker": "Oza Rangkuti",
+          "speaker_id": "ozarangkuti",
+          "items": [
+            {
+              "rank": null,
+              "name": "Milkshake Vanilla A&W",
+              "timestamp_s": 3637
+            }
+          ]
+        },
+        {
+          "compilation_type": "honorable_mention",
+          "topic": "Honorable Mention Minuman Nunggu",
+          "speaker": "Oslo Ibrahim",
+          "speaker_id": "osloibrahim",
+          "items": [
+            {
+              "rank": null,
+              "name": "Kopi Susu Tetangga Tuku",
+              "timestamp_s": 3648
+            },
+            {
+              "rank": null,
+              "name": "Singapore Milk Tea Tizi",
+              "timestamp_s": 3738
+            }
+          ]
+        },
+        {
+          "compilation_type": "honorable_mention",
+          "topic": "Honorable Mention Minuman Nunggu",
+          "speaker": "Dustin Tiffani",
+          "speaker_id": "dustintiffani",
+          "items": [
+            {
+              "rank": null,
+              "name": "Es Orson Safarila",
+              "timestamp_s": 3709
+            }
+          ]
+        }
+      ]
+    }
   }
 }
