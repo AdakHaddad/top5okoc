@@ -11,6 +11,12 @@
       "id": "dustin",
       "name": "Dustin Tiffani",
       "basis": "introduced",
+      "timestamp_s": 102
+    },
+    {
+      "id": "oza",
+      "name": "Oza Rangkuti",
+      "basis": "introduced",
       "timestamp_s": 49
     },
     {
@@ -23,13 +29,7 @@
       "id": "kemal",
       "name": "Kemal Palevi",
       "basis": "introduced",
-      "timestamp_s": 55
-    },
-    {
-      "id": "oza",
-      "name": "Oza Rangkuti",
-      "basis": "introduced",
-      "timestamp_s": 48
+      "timestamp_s": 56
     }
   ],
   "lists": [],
@@ -39,9 +39,9 @@
     "status": "partial",
     "extract_model": "gemini-3.5-flash-lite",
     "verify_model": "gemini-3.6-flash",
-    "attempts": 1,
-    "first_lists": 0,
-    "second_lists": 8,
+    "attempts": 2,
+    "first_lists": 2,
+    "second_lists": 4,
     "confirmed_lists": 0
   }
 }
